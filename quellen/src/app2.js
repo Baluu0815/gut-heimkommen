@@ -94,5 +94,30 @@ function uhrAn(){if(!jz)return;const d=new Date();
 jz.textContent=['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
 uhrAn();setInterval(uhrAn,10000);addEventListener('visibilitychange',()=>{if(!document.hidden)uhrAn()});
 
+// ---- Weiterschicken: immer derselbe Text und die Startadresse. Nie, wo man gerade ist oder was man angetippt hat
+const TX=`Schau mal: Gut heimkommen.
+Eine Seite über Drogen beim Feiern: was sie machen und was hilft.
+
+🧍 Körper: Figur antippen und sehen, was grad los ist
+💊 Drogen: ${GR.flatMap(g=>g[1].split(' ')).length} Substanzen von MDMA bis Alkohol
+🍸 Mischen: was beim Mischkonsum gefährlich wird
+🍋 Supplements: was wirklich was bringt und was nicht
+💡 Tipps: für vorher, währenddessen und danach
+🚑 Notfall: Erste Hilfe Schritt für Schritt
+
+Anonym und sicher: kein Login, keine Werbung.
+Was du antippst, bleibt bei dir.
+https://baluu0815.github.io/gut-heimkommen/
+
+Ist noch ein Entwurf. Wenn was fehlt oder nicht stimmt:
+gutheimkommen@proton.me`,tm=$('teilm'),tt=$('teilt');
+// Kopieren: der neue Weg, dann der alte, sonst bleibt der Text zum Selberkopieren stehen
+const kop=async()=>{try{await navigator.clipboard.writeText(TX);return true}catch{}
+tt.value=TX;tt.hidden=false;tt.focus({preventScroll:true});tt.setSelectionRange(0,TX.length);let g=false;try{g=document.execCommand('copy')}catch{}if(g){tt.hidden=true;$('teil').focus({preventScroll:true})}return g};
+$('teil').onclick=async ev=>{if(ev.detail>1)return;const d={title:'Gut heimkommen',text:TX};
+try{if(navigator.share&&(!navigator.canShare||navigator.canShare(d))){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
+tm.textContent=await kop()?'Kopiert. Jetzt nur noch in WhatsApp oder sonst wo einfügen.':'Automatisch kopieren geht hier nicht. Halt den Text gedrückt und kopier ihn selbst.'};
+addEventListener('hashchange',()=>{tm.textContent='';tt.hidden=true});
+
 // ---- Los
 view();messen();

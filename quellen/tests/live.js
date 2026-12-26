@@ -12,6 +12,10 @@ await p.goto(U);await p.waitForTimeout(500);const titel=()=>p.evaluate(()=>docum
 await tipp('#uhrk');await tipp('[data-ud=mdma]');await tipp('[data-ut="60"]');s=await titel();ok(/noch stärker|kommt grad/.test(s),'Uhr zeigt den Berg: '+s);await tipp('#zur');s=await titel();ok(/Wann ist es vorbei/.test(s),'oben links zur Auswahl: '+s);await tipp('#zur');await tipp('#uhrk');s=await titel();ok(/Wann ist es vorbei/.test(s),'raus und wieder rein: '+s);
 for(const [n,re] of [['Drogen',/MDMA/],['Mischen',/Misch/],['Supplements',/Magnesium|Supplement/],['Tipps',/./],['Notfall',/144/]]){await p.locator('nav a, nav button').filter({hasText:n}).first().click();await p.waitForTimeout(500);ok(re.test(await p.evaluate(()=>document.body.innerText)),'Reiter '+n+' geht auf')}
 ok(await p.locator('footer a[href="mailto:gutheimkommen@proton.me"]').count()===1,'Mailadresse in der Fußzeile');
+// Weiterschicken: Was würde das Handy ans Teilen-Menü geben? Die Vorschau muss auch wirklich da sein
+await p.evaluate(()=>{window.gab=null;Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});Object.defineProperty(navigator,'share',{configurable:true,value:d=>{window.gab=d;return Promise.resolve()}})});
+await p.locator('nav a').filter({hasText:'Tipps'}).first().click();await p.waitForTimeout(400);await p.locator('#teil').tap();await p.waitForTimeout(300);s=(await p.evaluate(()=>window.gab&&window.gab.text))||'';
+ok(s.includes('\n'+U+'\n')&&/Substanzen/.test(s),'Weiterschicken gibt Text und Startadresse mit, '+s.length+' Zeichen');
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'nichts ragt seitlich hinaus');ok([...host].join()==='baluu0815.github.io','ruft nur die eigene Seite auf: '+[...host].join(', '));
 await x.setOffline(true);await p.goto(U,{timeout:20000});await p.waitForTimeout(700);ok(await p.evaluate(()=>!!document.querySelector('#fig')),'ohne Netz da, Figur dabei');
 ok(!err.length,'keine Fehler '+err.slice(0,3).join(' / '));await b.close();console.log(f?f+' durchgefallen':'Live-Seite: alles gut');process.exit(f?1:0)})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,400));process.exit(1)});
