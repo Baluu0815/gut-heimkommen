@@ -75,6 +75,24 @@ etwas zum Durchlesen an und urteilen nicht selber.
 Nach dem Hochladen geht `node tests/live.js` die veröffentlichte Seite durch wie
 jemand am Handy, auch ohne Netz.
 
+### Warnungen aktualisieren
+
+checkit! bringt ungefähr alle zwei Wochen neue Warnungen heraus, meist von
+Mittwoch bis Freitag: https://checkit.wien/warnungen/
+
+Zuletzt eingearbeitet: **KW 51, 2026** (erschienen am 18. Dezember 2026)
+
+1. In `quellen/src/rumpf.html` den Block „Warnungen von checkit!“ anpassen, auch
+   das „Stand …“ in seiner Überschrift und den Stand der App in der Fußzeile.
+2. Höchstens sechs Punkte mit je ein bis drei kurzen Sätzen. Neues kommt hinein,
+   Überholtes hinaus. Älteres bleibt nur, wenn es weiter wichtig ist, und dann
+   mit dem Monat dabei.
+3. Nur hineinschreiben, was checkit! schreibt. Keine Mengenangaben, und nie so,
+   dass etwas anderes dadurch sicher wirkt.
+4. Bauen, prüfen, hochladen und oben die Zeile „Zuletzt eingearbeitet“ anpassen.
+
+### Was wo steht
+
 | Datei | Inhalt |
 |---|---|
 | `kopf.html` | Seitenkopf und das ganze Aussehen |
