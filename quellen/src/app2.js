@@ -63,6 +63,9 @@ const seek=()=>{const q=N($('frage').value),H=$('hits'),m=$('msg');H.innerHTML='
  const art=reF.test(q)?'f':reM.test(q)&&!/wasser|trink/.test(q)?'m':reL.test(q)?'l':'',sag=t=>{if(!m.textContent)m.textContent=t},WS=q.split(' '),ga=(idx.find(e=>e.i&&WS.some(x=>x.length>1&&e.w.includes(x)))||{}).i;
  if(art==='f'){sag((/nachweis|test/.test(q)?'Wie lange was nachweisbar ist, kann dir niemand genau sagen. ':'')+'Nicht selber fahren, auch nicht mit Rad oder E-Scooter. Auch am nächsten Tag kannst du noch beeinträchtigt sein.');add('Rechtsberatung, anonym und gratis',()=>geh('beratung'))}
  if(art==='m'){sag('Mengen stehen hier absichtlich keine. Ohne Test weiß niemand, wie stark dein Zeug ist.');add('Testen lassen',()=>geh('testen'))}
+ // Wasser ist die eine Menge, die hier steht: erst die Antwort, dann die Warnung
+ const wm=reM.test(q)&&/wasser|\btrinken\b/.test(q)&&!/bier|wein|alk|schnaps|wodka/.test(q);
+ if(wm)sag('Beim Tanzen reicht rund ein halber Liter Wasser pro Stunde, in kleinen Schlucken. Viel mehr kann gefährlich werden, vor allem auf MDMA.');
  if(art==='l'){sag(ga?dauer(ga)+(G.dep.includes(ga)||!DA[ga]?'Wird wer immer schläfriger oder ist kaum weckbar: 144.':'Nachlegen und Mischen verlängern das.'):'Das meiste geht von selbst wieder vorbei. Ungefähre Zeiten stehen bei jeder Droge. Wird wer immer schläfriger oder ist kaum weckbar: 144.');add(ga?`Wann ist es bei mir vorbei?`:'Wann ist es vorbei?',()=>zuU(ga));add('Mir ist grad alles zu viel',zuR);if(!ga)add('Alle Drogen mit Dauer',()=>geh('substanzen'))}
  const ws=WS.filter(x=>x.length>1&&!stop.has(x)&&!(art&&stop2.has(x)));if(!ws.length&&q.length>1&&!art)ws.push(...q.split(' ').filter(x=>x.length>2));
  const pkt=(k,x)=>k===x?4:x.length>1&&k.startsWith(x)?3:x.length>3&&k.includes(x)?2:x.length>4&&k.length>4&&(x.includes(k)||nahe(x,k)||(k.length>x.length&&nahe(x,k.slice(0,x.length))))?1.500:0;
@@ -70,7 +73,7 @@ const seek=()=>{const q=N($('frage').value),H=$('hits'),m=$('msg');H.innerHTML='
  const ganz=ws.join(' '),ds=ws.length>1&&!idx.some(e=>e.i&&e.k.includes(ganz))?[...new Set(ws.map(x=>idx.find(e=>(e.i||e.mi)&&e.w.includes(x))).filter(Boolean))]:[];
  if(ds.length>1)add(`${ds[0].i?KU[ds[0].i]:kurz(ds[0].mi)} mit ${ds[1].i?KU[ds[1].i]:kurz(ds[1].mi)}: Was passiert?`,()=>zuM(ds[0].i||ds[0].mi,ds[1].i||ds[1].mi),'d');
  const dr=ds.find(e=>e.i),rest=dr?ws.filter(x=>!dr.w.includes(x)):[],da=e=>dr&&e.o&&hat(e.o.e,dr.i),wo=rest.length?rest:ws;
- idx.filter(e=>!rest.length||!e.i).map(e=>({e,s:wo.reduce((c,x)=>c+Math.max(0,...e.w.map(k=>pkt(k,x)))+(e.t.some(k=>pkt(k,x)>=3)?1:0),0)+(wo.length>1&&e.k.includes(wo.join(' '))?4:0)})).filter(r=>r.s>=Math.max(1.500,wo.length)).map(r=>da(r.e)?{e:r.e,s:r.s+3}:r).sort((x,y)=>y.s-x.s).slice(0,6).forEach(r=>add(r.e.n,rest.length&&da(r.e)?()=>zuS(r.e.o.p,r.e.o.e,dr.i):r.e.f,r.e.a));
+ idx.filter(e=>!rest.length||!e.i).map(e=>({e,s:wo.reduce((c,x)=>c+Math.max(0,...e.w.map(k=>pkt(k,x)))+(e.t.some(k=>pkt(k,x)>=3)?1:0),0)+(wo.length>1&&e.k.includes(wo.join(' '))?4:0)})).filter(r=>r.s>=Math.max(1.500,wo.length)).map(r=>da(r.e)?{e:r.e,s:r.s+3}:wm&&r.e.o&&r.e.o.e.n==='Ausgetrocknet'?{e:r.e,s:r.s+9}:r).sort((x,y)=>y.s-x.s).slice(0,6).forEach(r=>add(r.e.n,rest.length&&da(r.e)?()=>zuS(r.e.o.p,r.e.o.e,dr.i):r.e.f,r.e.a));
  if(rest.length)add(dr.n,dr.f,'d');
  if(reW.test(q)&&!m.textContent){m.textContent='Leg nicht nach. Manches wirkt erst viel später, und in Pillen kann PMMA stecken.';add('PMMA ansehen',()=>zuD('pmma'),'d')}
  if(reP.test(q)&&!/antibaby|danach|verhuet|vergess/.test(q)&&!m.textContent)m.textContent='Logo und Farbe sagen nichts über den Inhalt. Nur ein Test zeigt, was drin ist.';

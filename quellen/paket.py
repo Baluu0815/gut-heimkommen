@@ -22,8 +22,11 @@ KOPF = (
  '<meta property="og:type" content="website">\n'
  '<meta property="og:title" content="Gut heimkommen">\n'
  '<meta property="og:description" content="Was im K\u00f6rper passiert, und was hilft. '
- 'Anonym, ohne Login, nichts wird gespeichert.">\n'
- '<meta property="og:image" content="vorschau.jpg">\n'
+ 'Anonym, ohne Login. Was du antippst, bleibt bei dir.">\n'
+ '<meta property="og:url" content="https://baluu0815.github.io/gut-heimkommen/">\n'
+ # WhatsApp und Co. brauchen beim Bild die volle Adresse
+ '<meta property="og:image" content="https://baluu0815.github.io/gut-heimkommen/vorschau.jpg">\n'
+ '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
  '<meta name="twitter:card" content="summary_large_image">\n')
 ANKER = '<meta name="referrer" content="no-referrer">'
 SW = ("<script>if('serviceWorker' in navigator)addEventListener('load',"

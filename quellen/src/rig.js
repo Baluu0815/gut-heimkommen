@@ -44,7 +44,7 @@ const zeichne=(p,t)=>{const J=i=>p.j?nz(t,i)*p.j:0,H=i=>p.hj?nz(t,i+9)*p.hj:0;
  tor.setAttribute('transform',`translate(${r(px)} ${r(py)}) rotate(${r(p.ln)} 214 372)`);
  const [hax,hay]=rotP(214,160);
  kop.setAttribute('transform',`translate(${r(hax-214)} ${r(hay-160+p.nd+9)}) rotate(${r(p.tl+J(3)*.6)} 214 160)`);
- all.setAttribute('transform',p.rot?`translate(${r(p.sx)} 0) rotate(${r(p.rot)} 214 612)`:'');flr.setAttribute('rx',r(Math.min(340,Math.max(20,150-1.9*(p.rot||0)))));
+ all.setAttribute('transform',p.rot?`translate(${r(p.sx)} 0) rotate(${r(p.rot)} 214 612)`:'');flr.setAttribute('rx',r(150-1.9*p.rot));
  const bein=(o,h,f,k,w)=>{const [hx,hy]=rotP(...h),[fx,fy]=f,[kx,ky]=gelenk(hx,hy,fx,fy,114,112,k);
   o.bd.setAttribute('d',cap(hx,hy,K.b[0],kx,ky,K.b[1])+cap(kx,ky,K.b[1],fx,fy,K.b[2]));o.sh.setAttribute('d',cap(hx+9,hy,14,kx+6.500,ky,10.500)+cap(kx+6.500,ky,10.500,fx+4,fy,7));
   const L=(t,x1,y1,x2,y2)=>[mix2(x1,x2,t),mix2(y1,y2,t)],s1=L(.46,hx,hy,kx,ky),s2=L(.7,kx,ky,fx,fy);
@@ -66,7 +66,7 @@ const zeichne=(p,t)=>{const J=i=>p.j?nz(t,i)*p.j:0,H=i=>p.hj?nz(t,i+9)*p.hj:0;
   k.l.setAttribute('x2',r2(x));k.l.setAttribute('y2',r2(y));k.c.setAttribute('cx',r2(x));k.c.setAttribute('cy',r2(y))}}
  if(extra.has('stars'))orb.forEach((e,i)=>{const w=t*2.600+i*PI2/4;e.setAttribute('x',r(214+74*Math.cos(w)));e.setAttribute('y',r(6+17*S(w)));e.setAttribute('opacity',S(w)<-.1?.45:1)})};
 const bild=n=>{const t=(n-t0)/1000,m={...B,...M[mode](t)};let p=m;
- if(from&&blend<1){blend=Math.min(1,(n-t0)/550);const u=blend,e=1+1.650*(u-1)**3+.650*(u-1)**2;p={};for(const k in m)p[k]=mix2(from[k],m[k],e)}
+ if(from&&blend<1){blend=Math.max(0,Math.min(1,(n-t0)/550));const u=blend,e=1+1.650*(u-1)**3+.650*(u-1)**2;p={};for(const k in m)p[k]=mix2(from[k],m[k],e)}
  cur=p;zeichne(p,n/1000);
  if(cT<1){cT=Math.min(1,cT+(Math.min(60,n-last)||16)/520);const e=cT*cT*(3-2*cT);cam=cA.map((v,i)=>mix2(v,cB[i],e));g.setAttribute('viewBox',cam.map(r).join(' '))}
  last=n};

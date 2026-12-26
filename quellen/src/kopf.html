@@ -2,8 +2,8 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gut heimkommen</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Safer-Use-App für die Partyszene in Österreich, auf Deutsch. Man tippt auf eine große bewegte Figur (Frau, Mann oder Divers) oder wählt eine Droge und sieht, was im Körper passiert: Kiefer mahlt, Pupillen, Raverbeine, Hitze. Zu jeder Beschwerde steht, was hilft und wann man 144 ruft. Eine Uhr zeigt, wann es ungefähr vorbei ist. Dazu Wirkung und Nebenwirkungen von 29 Drogen, Mischkonsum, Supplements, Drug Checking in fünf Bundesländern und eine Erste-Hilfe-Führung. Alles anonym: ohne Login, ohne Werbung, ohne Tracker, nichts wird gespeichert oder verschickt.">
-<meta name="description" content="Gut heimkommen: Safer-Use-App für Österreich. Wirkung und Nebenwirkungen, Mischkonsum, Erste Hilfe. Anonym, ohne Login, nichts wird gespeichert.">
+<meta name="claude:search" content="Safer-Use-App für die Partyszene in Österreich, auf Deutsch. Man tippt auf eine große bewegte Figur (Frau, Mann oder Divers) oder wählt eine Droge und sieht, was im Körper passiert: Kiefer mahlt, Pupillen, Raverbeine, Hitze. Zu jeder Beschwerde steht, was hilft und wann man 144 ruft. Eine Uhr zeigt, wann es ungefähr vorbei ist. Dazu Wirkung und Nebenwirkungen von 29 Drogen, Mischkonsum, Supplements, Drug Checking in fünf Bundesländern und eine Erste-Hilfe-Führung. Alles anonym: ohne Login, ohne Werbung, ohne Tracker, Eingaben werden nicht gespeichert oder verschickt.">
+<meta name="description" content="Gut heimkommen: Safer-Use-App für Österreich. Wirkung und Nebenwirkungen, Mischkonsum, Erste Hilfe. Anonym, ohne Login. Was du antippst, bleibt bei dir.">
 <meta name="referrer" content="no-referrer">
 <style>
 /* Flieder, dunkles Violett, orange Figur. Keine externen Schriften oder Dateien, damit nichts an Dritte geht. */
@@ -150,6 +150,9 @@ footer{border-top:1px solid var(--line);font-size:15px}footer .in{max-width:1180
 #hits .chip{background:var(--card);border-color:transparent}#hits .d{background:var(--ink);color:var(--bg)}#hits .s{background:var(--sos);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
 /* ---- Uhr: der Berg nach Hause */
 #jetzt{position:absolute;right:10px;top:10px;z-index:3;margin:0;background:var(--card);color:var(--ink);border-radius:20px;padding:7px 13px;font:800 15px/1 var(--eng);font-variant-numeric:tabular-nums;letter-spacing:.3px;opacity:.93;pointer-events:none;box-shadow:0 1px 6px #0000001f}
+/* Ganzer Körper: rechts oben steht „Kopf“, darum sitzt die Uhr dort neben „Alles zu viel?“, am großen Bildschirm unter der Figurenwahl */
+.heim #jetzt{right:auto;left:146px}
+@media(min-width:900px){.heim #jetzt{left:14px;top:92px}}
 #uhrk{position:absolute;right:10px;top:66.300%;translate:0 -50%;z-index:3;border:2px solid light-dark(#22103d,#a78bf5);border-radius:26px;background:var(--card);color:var(--ink);padding:6px 15px 6px 11px;min-height:52px;font:800 18px/1.1 var(--eng);text-align:left;display:none;align-items:center;gap:8px}.heim #uhrk{display:flex}@media(min-width:900px){.heim #uhrk{display:none}}
 #uhrk svg,.uhb svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.uhb{margin-top:4px}
 .ugh{font-size:clamp(28px,7.600vw,36px);min-height:2.160em;display:grid;align-content:end}@media(max-width:899px) and (min-height:561px){.uhrv .buehne{height:36svh;min-height:210px}}.uga{font:800 21px/1.25 var(--eng);margin-top:6px}

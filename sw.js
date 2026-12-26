@@ -1,12 +1,16 @@
-// Macht die Seite offline verfügbar. Zeigt sofort die gespeicherte Fassung und holt im Hintergrund die neue.
-const C = 'heimkommen-1';
+// Macht die Seite ohne Empfang verfügbar. Gespeichert wird nur die Seite selbst, nie etwas, das jemand antippt.
+// Zuerst das Netz, damit Warnungen aktuell sind. Kommt drei Sekunden lang nichts, die gespeicherte Fassung.
+const C = 'heimkommen-2';
 const DATEIEN = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png'];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(DATEIEN)).catch(() => {})); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(DATEIEN))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.match(e.request).then(treffer => {
-    const netz = fetch(e.request).then(r => { if (r && r.ok) { const kopie = r.clone(); caches.open(C).then(c => c.put(e.request, kopie)); } return r; }).catch(() => treffer || caches.match('./index.html'));
-    return treffer || netz;
-  }));
+  const netz = fetch(e.request).then(async r => { if (r.ok) await (await caches.open(C)).put(e.request, r.clone()); return r; });
+  e.waitUntil(netz.catch(() => {}));
+  e.respondWith((async () => {
+    const alt = await caches.match(e.request, { ignoreSearch: true }) || (e.request.mode === 'navigate' && await caches.match('./index.html'));
+    if (!alt) return netz;
+    return Promise.race([netz.then(r => r.ok ? r : alt, () => alt), new Promise(r => setTimeout(r, 3000, alt))]);
+  })());
 });
