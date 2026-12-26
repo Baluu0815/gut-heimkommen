@@ -1,0 +1,25 @@
+$('sup').innerHTML=[
+['Kann dem Körper guttun',[
+['Elektrolyte','Gegen Kater und Austrocknen','Ersetzen Salz nach viel Schwitzen oder Erbrechen.','Sie schützen nicht vor Wasservergiftung. MDMA hält Wasser im Körper zurück, darum nie literweise trinken.',Q0+'ecstasy-mdma/'],
+['Normales Essen','Zu banal, sagt kaum wer','Bringt meist mehr als Kapseln: einige Stunden vorher etwas Leichtes, danach Suppe, Ei, Banane, Brot.','Nicht direkt vor MDMA oder Pilzen voll essen. Die Wirkung kommt später, und man legt zu früh nach.',Q0+'pilze/'],
+['Magnesium','Gegen Kieferbeißen und Krämpfe','Für Kieferbeißen gibt es keine Studien, nur Erfahrungsberichte. Gegen Muskelkrämpfe ist der Nutzen nicht gut belegt.','Zu viel macht Durchfall. Bei Nierenkrankheit nur mit Arzt.','https://pubmed.ncbi.nlm.nih.gov/32956536/'],
+['Ingwer','Gegen Übelkeit','Kann bei leichter Übelkeit helfen, als Tee oder Zuckerl.','Vorsicht bei Blutverdünnern. Starkes Erbrechen oder Verwirrtheit ist ein Fall für Hilfe, nicht für Tee.'],
+['Melatonin','Zum Runterkommen','Kann den Schlafrhythmus anschieben. Gegen Speed oder Kokain im Blut kommt es nicht an.','Nicht mit Alkohol, Benzos oder anderen Dämpfern. Danach nicht fahren.']]],
+['Viel versprochen, nicht bewiesen',[
+['Vitamin C','Schützt das Gehirn vor MDMA','Das stammt aus Versuchen mit Ratten. Beim Menschen ist es nicht gezeigt.','Hohe Mengen machen Durchfall und können Nierensteine fördern.','https://tahoepsychedelic.org/learn/mdma-supplement-guide'],
+['Alpha-Liponsäure, ALCAR, Q10, Vitamin E','Der klassische Rave-Stack','Auch hier nur Tierversuche. Mehrere zusammen schützen nicht nachweislich besser.','Alpha-Liponsäure kann in seltenen Fällen den Blutzucker stark senken. Vitamin E hochdosiert verstärkt Blutverdünner.','https://tahoepsychedelic.org/learn/mdma-supplement-guide'],
+['NAC','Gegen Verlangen und Hirnschäden','Studien zum Verlangen sind klein und widersprüchlich. Schutz beim Feiern ist nicht belegt.','Wer weniger konsumieren will, ist mit Beratung besser dran als mit Kapseln.','https://pmc.ncbi.nlm.nih.gov/articles/PMC11412889/'],
+['Vitamin B12 bei Lachgas','Dann kann nichts passieren','Falsch. Lachgas macht B12 unbrauchbar. Tabletten schützen nicht, solange du weitermachst.','Kribbeln oder unsicherer Gang: aufhören und rasch zum Arzt. Sag dazu, dass es Lachgas war.',D0+'l/lachgas/'],
+['Mariendistel, Kurkuma','Schützt die Leber beim Trinken','Kein Nachweis, dass sie Alkoholschäden verhindern.','Hochdosierte Kurkuma-Kapseln können der Leber selbst schaden.'],
+['Omega-3, L-Theanin','Schneller fit nach dem Feiern','Nach Partydrogen nicht untersucht.','Meist harmlos. Teure Kapseln ersetzen aber keinen Schlaf.'],
+['Fertige „Rave-Packs“','Alles drin für die Nacht','Kein Paket macht eine Droge sicher.','Zutatenliste lesen. Oft stecken 5-HTP, Grüntee-Extrakt oder Koffein drin.']]],
+['Finger weg rund um Partydrogen',[
+['5-HTP, Tryptophan, SAMe','Füllt Serotonin wieder auf','Sie erhöhen Serotonin. Mit MDMA, Mephedron oder Antidepressiva kann das zu viel werden: Serotoninsyndrom.','Oft heißt es, nach 24 Stunden sei es okay. Belegt ist kein sicherer Abstand. Fieber, Zittern, Verwirrtheit: 144.','https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/5-htp-welche-risiken-es-als-nahrungsergaenzungsmittel-birgt-1437237.html'],
+['Johanniskraut','Pflanzlich, also harmlos','Wirkt auf Serotonin wie ein Antidepressivum und stört viele Medikamente.','Kann die Pille unwirksam machen. Verordnetes nicht selbst absetzen, sondern nachfragen.'],
+['Koffein, Guarana, Booster, Yohimbin','Hält länger wach','Treiben Puls, Blutdruck und Hitze zusätzlich hoch.','Mit Speed, Kokain oder MDMA kann das lebensbedrohlich werden.',Q0+'speed-amphetamin/'],
+['Grüntee-Extrakt (EGCG)','Entgiftet und schützt','Mit MDMA nie untersucht. Entgiften tut die Leber selbst.','Als Konzentrat kann es die Leber schädigen, vor allem auf leeren Magen. Eine Tasse Tee ist etwas anderes.','https://tahoepsychedelic.org/learn/mdma-supplement-guide'],
+['Ashwagandha','Gegen Stress und Kater','Der Nutzen ist nicht ausreichend belegt.','Es gibt Berichte über Leberschäden, auch die Schilddrüse kann reagieren. Nicht mit Dämpfern.','https://www.bfr.bund.de/cm/343/ashwagandha-schlafbeeren-praeparate-mit-moeglichen-gesundheitsrisiken.pdf'],
+['Kaliumtabletten','Gegen Krämpfe','Zu viel kann den Herzrhythmus stören.','Nur nach ärztlicher Kontrolle. Eine Banane reicht.']]]
+].map(([t,a])=>`<div><h3>${t}</h3>${a.map(([n,v,d,x,q])=>`<details class="su"><summary><b>${n}</b><span>„${v}“</span></summary><p><b>Was man weiß:</b> ${d}</p><p><b>Achtung:</b> ${x}</p>${q?`<p class="q"><a href="${q}" target="_blank" rel="noreferrer">Zum Nachlesen: ${new URL(q).hostname.replace('www.','')}</a></p>`:''}</details>`).join('')}</div>`).join('')+'<p><button class="bt" id="mm">Mit einer Droge kombinieren? Hier prüfen</button></p>';
+$('mm').addEventListener('click',()=>{go('mischen');$('b').value='htp';$('b').dispatchEvent(new Event('change'))});
+// ---- Mischen

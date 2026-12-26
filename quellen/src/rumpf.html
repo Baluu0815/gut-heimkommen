@@ -1,0 +1,89 @@
+<nav aria-label="Bereiche">
+<a href="#koerper"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M5 11l7-1 7 1M12 10v6M12 16l-4 6M12 16l4 6"/></svg>Körper</a>
+<a href="#substanzen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M9.500 9.500l5 5"/></svg>Drogen</a>
+<a href="#mischen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6.500"/><circle cx="15" cy="12" r="6.500"/></svg>Mischen</a>
+<a href="#supplements"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="4" rx="1"/><path d="M8 6v2l-2 3v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9l-2-3V6M6 13h12"/></svg>Supplements</a>
+<a href="#tipps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 13l2 2 3-4M4 20l2 2 3-4M13 6h8M13 13h8M13 20h8"/></svg>Tipps</a>
+<a href="#notfall" class="rot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Notfall</a>
+</nav>
+<main>
+<section id="koerper"><div class="duo">
+<div id="kopfz"><h1>Gut heimkommen</h1><p class="lead">Tipp an, was du spürst, oder wähl, was du genommen hast.</p>
+<p class="anon">Anonym und sicher: kein Login, keine Werbung, nichts wird gespeichert oder verschickt.</p>
+<div class="ask"><input id="frage" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Suchen: Was spürst du, oder was hast du genommen?" placeholder="Doppelt sehen, Kiefer, Keta …"><div id="hits"></div><p id="msg" role="status"></p></div>
+<div class="reihe" id="reihe" role="group" aria-label="Was hast du genommen?"></div></div>
+<div class="buehne" id="buehne"><p id="jetzt"></p><button id="zur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><span></span></button><button id="ruhk" data-ruhe="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/></svg><span>Alles<br>zu viel?</span></button><button id="uhrk" data-uhr="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2.500"/></svg><span>Wann ist<br>es vorbei?</span></button><div id="wer" role="group" aria-label="Figur wählen"><button data-fig="f" aria-pressed="false" aria-label="Frau" title="Frau"></button><button data-fig="m" aria-pressed="false" aria-label="Mann" title="Mann"></button><button data-fig="a" aria-pressed="true" aria-label="Divers, alles drin"><span>Divers</span></button><p id="werl" aria-hidden="true">alles drin</p></div><div id="figp">
+<!--SVG-->
+</div><div class="atem" aria-hidden="true"><b class="ei">Einatmen</b><b class="au">Ausatmen</b></div><div class="ganz" role="group" aria-label="Ganzer Körper"><button class="chip" data-z="kreis">Kreislauf</button><button class="chip" data-z="film">Filmriss</button><button class="chip" data-z="danach">Tage danach</button></div></div>
+<div id="info"></div>
+</div></section>
+
+<section id="substanzen"><div class="in"><h2>Was macht das Zeug mit dir?</h2><p>Tipp eine Droge an und schau an der Figur zu: wie sie reinkommt, was sie macht, wann es kippt. Und denk dran: Ohne Test weiß niemand, was wirklich drin ist.</p><div id="subs"></div></div></section>
+
+<section id="mischen" class="deep"><div class="in"><h2>Was passiert, wenn du mischst?</h2>
+<p>Auch Bier und Medikamente zählen. „Sicher“ steht hier nie, weil es das beim Mischen nicht gibt.</p>
+<div class="mix"><label for="a">Das eine<select id="a" autocomplete="off"></select></label><label for="b">Das andere<select id="b" autocomplete="off"></select></label><label for="c">Und noch was?<select id="c" autocomplete="off"></select></label></div>
+<div class="mdu"><div><div class="buehne mb"><div id="mfig"></div></div><p class="mft" id="mft"></p></div><div id="res" role="status"></div></div><div id="genau"></div><div id="warum"></div><div id="part"></div>
+<p class="n">Medikamente, die dir verordnet sind, nie weglassen, um was nehmen zu können. Das kann selbst gefährlich werden.</p></div></section>
+
+<section id="supplements"><div class="in"><h2>Was bringen Supplements wirklich?</h2>
+<p>Versprochen wird viel, ehrlich erklärt fast nichts. Hier steht beides nebeneinander. Vorweg: Kein Pulver und keine Kapsel macht Drogen sicher.</p>
+<div class="chips" id="ziel" role="group" aria-label="Wofür?"></div><div id="sup"></div><p style="margin-top:26px"><button class="bt" id="mm">Mit einer Droge kombinieren</button></p></div></section>
+
+<section id="tipps"><div class="in"><div class="spr" role="navigation" aria-label="Zu den Abschnitten"><a class="chip" href="#ablauf">Ablauf</a><a class="chip" href="#vorerk">Vorerkrankung</a><a class="chip" href="#testen">Testen lassen</a><a class="chip" href="#beratung">Reden hilft</a></div>
+<h2 id="ablauf">Vorher, währenddessen, danach</h2><p>Nichts nehmen ist die einzige Variante ohne Risiko. Wenn du trotzdem was nimmst, macht das hier den größten Unterschied.</p>
+<div id="abl">
+<div><h3>Vorher</h3><ul><li>Testen lassen. Farbe und Logo sagen nichts über den Inhalt.</li><li>Ein paar Stunden vorher was Leichtes essen, ausgeschlafen sein, Traubenzucker einstecken. Krank oder mies drauf: auslassen.</li><li>Du nimmst Medikamente, bist schwanger oder hast was mit Herz, Leber oder Psyche? Vorher anonym nachfragen.</li><li>Freunden sagen, was du nimmst. Heimweg ohne eigenes Auto ausmachen.</li></ul></div>
+<div><h3>Währenddessen</h3><ul><li>Nie allein. Aufeinander schauen, auch am Klo und im Raucherbereich.</li><li>Kommt nichts, nicht nachlegen. Manches wirkt erst viel später.</li><li>Pausen an der Luft. Rund 0,3 bis 0,5 Liter Alkoholfreies pro Stunde in kleinen Schlucken, nicht viel mehr.</li><li>Eigenes Röhrl, eigene Nadel. Geteilte Nadeln übertragen Hepatitis C und HIV, geteilte Röhrl vor allem Hepatitis C.</li></ul></div>
+<div><h3>Danach</h3><ul><li>Schlafen, leicht essen, normal trinken, Termine freihalten.</li><li>Am nächsten Tag bist du oft noch beeinträchtigt, auch wenn du dich klar fühlst. Reaktion und Konzentration kommen zuletzt zurück.</li><li>Das Tief danach haben viele. Sag es jemandem. Bleibt es, hol dir Unterstützung.</li><li>Lange Pausen. Brauchst du immer mehr, hilft Beratung, ganz ohne Predigt.</li></ul></div>
+<div><h3>Heimweg</h3><ul><li>Nicht allein gehen, und kurz schreiben, wenn ihr daheim seid. Standort teilen kostet nichts, Akku schon: Powerbank oder Energiesparmodus.</li>
+<li><b>Nicht draußen einschlafen.</b> Alkohol und Dämpfer machen die Gefäße weit, du fühlst dich warm und kühlst trotzdem schneller aus, als du es merkst. Im Winter ist das lebensgefährlich. Wer wo liegt: aufwecken, reinbringen, bei 144 anrufen.</li>
+<li>Nichts fahren, auch am Morgen danach nicht. Am E-Scooter gelten 0,5 Promille, am Rad liegt die Grenze höher, und betrunken Radfahren kann dir trotzdem den Autoführerschein kosten.</li>
+<li>Wird dir unterwegs schlecht: rein zu Menschen, Lokal, Tankstelle, Spital. Nicht ins Stiegenhaus und nicht in den Park legen.</li>
+<li>Du findest nicht heim oder hast keine Kohle mehr? Sag es wem, bevor du losgehst. Dafür schämt sich keiner.</li></ul>
+</div>
+</div>
+<h3 id="vorerk" style="margin-top:30px">Wenn du eine Vorerkrankung hast</h3>
+<p>Das ist kein Verbot, sondern der Grund, warum sich Fragen auszahlt. Beratung ist anonym und kostet nichts.</p>
+<ul class="vor"><li><b>Herz, Rhythmusstörungen, hoher Blutdruck:</b> Aufputschendes treibt Puls und Blutdruck hinauf. Brustschmerz ist nie normal, auch nicht mit 20.</li>
+<li><b>Krampfanfälle in der Vorgeschichte:</b> Stimulanzien, Tramadol, Hustenstiller in Rauschmenge und NBOMe senken die Schwelle. Genauso der Entzug von Benzos oder GHB.</li>
+<li><b>Asthma:</b> Inhalator mit, und zwar griffbereit. Rauchen, kalte Luft und Panik treffen zusammen, Kokain reizt zusätzlich.</li>
+<li><b>Psychose oder Psychose in der Familie:</b> THC, Aufputschendes und Psychedelika können etwas auslösen, das nicht mit dem Rausch aufhört. Je jünger, desto heikler.</li>
+<li><b>Antidepressiva, Lithium, MAO-Hemmer, ADHS-Medikamente:</b> Schau im <a href="#mischen">Mischen-Teil</a> nach, bevor du etwas dazu nimmst. Absetzen ohne Ärztin ist keine Lösung.</li>
+<li><b>Diabetes:</b> Aufputschendes schaltet den Hunger ab. Unterzucker fühlt sich an wie zu viel erwischt, zittrig, schwitzig, wirr. Messen statt raten.</li>
+<li><b>Schilddrüsenüberfunktion:</b> Herzrasen und Hitze kommen schneller und stärker.</li>
+<li><b>Leber oder Nieren angeschlagen:</b> Alles bleibt länger drin und wirkt unberechenbarer. Paracetamol und Alkohol vertragen sich nicht.</li>
+<li><b>Schwanger oder stillend:</b> Was du nimmst, bekommt das Kind mit, Alkohol und Nikotin eingeschlossen. Dafür gibt es Beratung ohne Anzeige und ohne Vorwurf.</li></ul></div></section>
+<section id="testen" class="deep" data-v="tipps"><div class="in"><h2>Testen lassen, gratis und anonym</h2>
+<p>Zwei Pillen können gleich ausschauen und völlig Verschiedenes enthalten. Ein Foto erkennt das nicht, ein Labor schon.</p>
+<div class="labor" id="alle"></div>
+<div class="kart"><div class="chips" id="kmod" role="group" aria-label="Was zeigt die Karte?"></div><!--KARTE--><div class="chips" id="orte" role="group" aria-label="Auswahl"></div></div><div class="zwei"><div id="ort"></div>
+<div><h3>Warnungen von checkit!, Stand Mitte Dezember 2026</h3><ul><li><b>Ecstasy, MDMA:</b> Alle zuletzt getesteten Pillen waren hoch oder sehr hoch dosiert. In zwei MDMA-Proben war zusätzlich 4-CMC, im Herbst steckte in mehreren Pillen PMMA. Immer wieder ist auch nur Koffein drin. Dann passiert nichts, und wer deshalb nachlegt, erwischt die nächste doppelt.</li><li><b>3-MMC und 4-MMC:</b> Meistens ist ein anderes Cathinon drin, etwa N-Ethylpentedron, 3-CMC, 4-CMC oder 4-BEC, im September auch das viel stärkere Alpha-PVP.</li><li><b>Speed und Meth:</b> Eine als Methamphetamin verkaufte Probe enthielt 4-CMC und eine unbekannte Substanz. In Speed fanden sich Koffein, Kokain und 4-CMC.</li><li><b>2C-B:</b> In einer Tablette steckte stattdessen eine hohe Dosis PMMA.</li><li><b>Tabletten vom Markt:</b> In einer als Oxycodon verkauften Tablette war zusätzlich Morphin, in einer als Alprazolam verkauften stattdessen Flualprazolam.</li><li><b>Cannabis:</b> In einzelnen Proben waren synthetische Cannabinoide wie MDMB-INACA oder 5F-ADB.</li></ul><p>Steht deine Ware nicht da, heißt das nicht, dass sie passt. Getestete Pillen aus ganz Europa mit Foto zeigt die App <a href="https://knowdrugs.app/de" target="_blank" rel="noreferrer">KnowDrugs</a>. Auch dort gilt: gleich ausschauen heißt nicht gleich drin.</p><a class="bt" href="https://checkit.wien/warnungen/" target="_blank" rel="noreferrer">Aktuelle Warnungen ansehen</a></div></div></div></section>
+<section id="beratung" data-v="tipps"><div class="in"><h2>Reden hilft, auch anonym</h2><p>Du musst nicht süchtig sein, um anzurufen. Eine Frage reicht.</p>
+<ul class="tel">
+<li><b>checkit! Wien</b><a href="tel:+431400053655">01 4000 53655</a><span>Alles rund um Partydrogen. Montag, Donnerstag, Freitag 13:30 bis 18:30, Dienstag 10:30 bis 15:30. Auch <a style="font:inherit;text-decoration:underline;padding:0;display:inline" href="https://checkit.wien/beratung/" target="_blank" rel="noreferrer">online</a>.</span><span class="pau" style="margin:10px 0 0" data-bis="2027-01-04"><b>Bis 3. Jänner geschlossen.</b> Wenn es dringend ist: Vergiftungsinformation 01 406 43 43, bei Gefahr 144.</span></li>
+<li><b>Rechtsberatung bei checkit!</b><a href="tel:+431400053660">01 4000 53660</a><span>Anzeige, Führerschein, Polizei. Donnerstag 17 bis 19 Uhr, anonym und gratis.</span></li>
+<li><b>Sozialpsychiatrischer Notdienst</b><a href="tel:+43131330">01 31330</a><span>Wien, rund um die Uhr. Wenn wer in einer akuten Krise ist und 144 zu groß scheint.</span></li>
+<li><b>Telefonseelsorge</b><a href="tel:142">142</a><span>Wenn alles zu viel wird. Rund um die Uhr, gratis.</span></li>
+<li><b>Rat auf Draht</b><a href="tel:147">147</a><span>Für alle unter 18. Rund um die Uhr, gratis.</span></li>
+<li><b>Frauenhelpline</b><a href="tel:0800222555">0800 222 555</a><span>Bei Gewalt oder Verdacht auf K.-o.-Mittel. Rund um die Uhr, gratis.</span></li>
+<li><b>Männerinfo</b><a href="tel:0800400777">0800 400 777</a><span>Wenn es dir als Mann zu viel wird, auch nach Gewalt. Rund um die Uhr, gratis.</span></li>
+<li><b>Opfer-Notruf</b><a href="tel:0800112112">0800 112 112</a><span>Für alle, denen was angetan wurde. Werktags 8 bis 20 Uhr, gratis und anonym.</span></li>
+<li><b>Vergiftungsinformation</b><a href="tel:+4314064343">01 406 43 43</a><span>Was verschluckt, was Falsches erwischt? Rund um die Uhr.</span></li>
+<li><b>In deinem Bundesland</b><a style="font-size:21px;text-decoration:underline" href="https://www.gesundheit.gv.at/service/beratungsstellen/sucht-beratung" target="_blank" rel="noreferrer">Beratungsstellen finden</a><span>Liste auf gesundheit.gv.at</span></li>
+</ul></div></section>
+
+<section id="notfall"><div class="in"><h2>Jemandem geht es schlecht</h2>
+<a class="rufe" href="tel:144"><b>144</b><span>Rettung anrufen, Handy auf Lautsprecher.<br>Im Zweifel immer. Das ist nie peinlich.</span></a>
+<div class="ndu" id="ndu"><div id="nfig"></div><div id="nk" aria-live="polite"></div></div>
+<div class="zwei"><div><h3>Das sagst du der Rettung</h3><ul><li>Wo ihr seid, möglichst genau</li><li>Ist die Person wach, atmet sie?</li><li>Was, wie viel und wann genommen wurde, auch Alkohol und Medikamente</li><li>Reste und Verpackung mitgeben</li></ul></div>
+<div id="aerger"><h3>Angst vor Ärger?</h3><p>Rettungsleute haben Schweigepflicht. Sie wollen wissen, was drin ist, damit sie richtig helfen. Mehr nicht.</p><p class="q"><a href="https://www.rechteasy.at/bundesrecht/bundesgesetze/sang/para-6/" target="_blank" rel="noreferrer">Sanitätergesetz § 6 zum Nachlesen</a></p><h3 style="margin-top:26px">Und wenn die Polizei kommt?</h3>
+<p>Wer wegen einer <b>geringen Menge zum Eigengebrauch</b> angezeigt wird, wird in Österreich meistens nicht verurteilt. Die Staatsanwaltschaft tritt in der Regel vorläufig von der Verfolgung zurück, für eine Probezeit, oft mit einem Termin bei der Gesundheitsbehörde oder einer Beratung als Auflage. Das ist kein Freibrief, aber auch keine Verurteilung.</p>
+<p>Du musst nichts sagen, was dich selbst belastet. Weitergeben, auch unter Freunden, wird ganz anders behandelt als Eigengebrauch. Und der Führerschein ist ein eigenes Verfahren: Die Behörde kann eine amtsärztliche Untersuchung anordnen, auch wenn du gar nicht gefahren bist.</p>
+<p><b>Im Zweifel frag, bevor du etwas unterschreibst.</b> checkit! hat eine gratis und anonyme Rechtsberatung, jeden Donnerstag 17 bis 19 Uhr: <a href="tel:+431400053660">01 4000 53660</a>.</p>
+<p class="q"><a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10011040&amp;Artikel=&amp;Paragraf=35&amp;Anlage=&amp;Uebergangsrecht=" target="_blank" rel="noreferrer">Suchtmittelgesetz § 35 im Rechtsinformationssystem</a></p></div></div>
+<h3 style="margin-top:34px">Alles zum Durchlesen</h3>
+<div class="steps" id="steps"></div>
+<ul class="tel"><li><b>Vergiftungsinformation</b><a href="tel:+4314064343">01 406 43 43</a><span>Rund um die Uhr</span></li><li><b>Euronotruf</b><a href="tel:112">112</a><span>Geht überall in Europa</span></li><li><b>Telefonseelsorge</b><a href="tel:142">142</a><span>Bei dunklen Gedanken. Bei akuter Gefahr 144.</span></li></ul></div></section>
+</main>
+<footer><div class="in"><p><b>Anonym:</b> kein Login, keine Werbung. Was du hier antippst oder eintippst, wird von der Seite weder gespeichert noch verschickt.</p><p><b>Entwurf, Stand 25. Dezember 2026.</b> Noch von keiner Fachstelle geprüft. Allgemeine Information für Österreich, ersetzt keine ärztliche Hilfe. Die Figur zeigt Möglichkeiten: Nicht alles passiert jedem, und nicht alles steht hier. Quellen: checkit! und Suchthilfe Wien, drugcom.de, saferparty.ch, gesundheit.gv.at, NIDA, StatPearls, Fachartikel, für Mischkonsum und Zeiten auch TripSit. Links zum Nachlesen stehen bei jeder Droge und bei vielen Beschwerden.</p></div></footer>
