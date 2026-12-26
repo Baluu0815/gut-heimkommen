@@ -72,6 +72,9 @@ Kontraste, Antippflächen, Querformat, tote Verweise, doppelte Texte, die Suche,
 der Offline-Teil und die Figur in allen drei Varianten. Sechs davon zeigen nur
 etwas zum Durchlesen an und urteilen nicht selber.
 
+Nach dem Hochladen geht `node tests/live.js` die veröffentlichte Seite durch wie
+jemand am Handy, auch ohne Netz.
+
 | Datei | Inhalt |
 |---|---|
 | `kopf.html` | Seitenkopf und das ganze Aussehen |

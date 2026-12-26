@@ -7,7 +7,7 @@ const URTEIL={
  quer:t=>/sichtbar: true/.test(t)&&!/sichtbar: false/.test(t),
  // Mindestens 36 Pixel hoch, die Mitte trifft das Richtige, nichts ragt hinaus
  tipp:t=>{const h=[...t.matchAll(/kleinste Fläche \d+x(\d+)/g)].map(m=>+m[1]);return h.length===10&&Math.min(...h)>=36&&!/Mitte trifft|ragt raus/.test(t)},
- offline:/Öffnen: 0 Fehler: 0\b/, weg:/alles gut/, update:/alles gut/, suche3:/alles gut/, sprung:/Kein Rücksprung/, platz:/Uhr überall frei/, netz:/alles gut/,
+ offline:/Öffnen: 0 Fehler: 0\b/, weg:/alles gut/, update:/alles gut/, suche3:/alles gut/, sprung:/Kein Rücksprung/, platz:/Uhr überall frei/, trifft:/^Alle \d+ Tipps treffen$/m, netz:/alles gut/,
  kontrast:t=>(t.match(/alles über 4,5:1/g)||[]).length===2};
 // Der Figurentest dauert am längsten, darum je Bildschirmgröße einzeln
 const GROSS=['wertest 390 844','wertest 320 568','wertest 1280 800'];for(const g of GROSS)URTEIL[g]=/Fehler: 0\b/;
