@@ -81,30 +81,35 @@ const droge=()=>{const i=st.d,[,n,,,o,w,a,l]=S.find(s=>s[0]===i),p2=partner(i,2)
  ${SRC[i]?`<p class="q">Zum Nachlesen: ${[SRC[i],SRC2[i]].flat().filter(Boolean).map(link).join(', ')}</p>`:''}`;if(st.o)klapp(st.o);spieler()};
 // ---- Umschalten
 const zeige=()=>{halt();messen();clearInterval(demoZ);clearInterval(uhrZ);Q('.lab').forEach(l=>l.style.opacity='');const auf=!!(st.p||st.d||st.r||st.u);if(auf){$('frage').value='';$('hits').innerHTML='';$('msg').textContent=''}body.classList.toggle('ruhe',!!st.r);body.classList.toggle('uhrv',!!st.u);body.classList.toggle('offen',auf);body.classList.toggle('heim',!auf);
- $('zur').hidden=!auf;$('zur').querySelector('span').textContent=st.p&&st.d?'Zurück zu '+KU[st.d]:st.von?st.von.d?'Zurück zu '+KU[st.von.d]:'Zurück':'Ganzer Körper';
+ $('zur').hidden=!auf;$('zur').querySelector('span').textContent=uAus()?'Andere Droge':st.p&&st.d?'Zurück zu '+KU[st.d]:st.von?st.von.d?'Zurück zu '+KU[st.von.d]:st.von.u?'Zurück zur Uhr':st.von.h?'Alle Drogen':'Zurück':'Ganzer Körper';
  Q('#reihe [data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===st.d));
  st.u?uhr():st.r?ruheKarte():st.p?stelle():st.d?droge():heim()};
 const VW={koerper:'koerper',substanzen:'substanzen',drogen:'substanzen',mischen:'mischen',supplements:'supplements',tipps:'tipps',ablauf:'tipps',vorerk:'tipps',testen:'tipps',beratung:'tipps',notfall:'notfall',aerger:'notfall'};
 // Jeder Schritt bekommt nur eine Nummer in der Adresse. So geht die Zurück-Taste, und im Verlauf steht nicht, was du angeschaut hast
-const WEG={},HOCH={};let nr=+(/^#schritt-(\d+)$/.exec(location.hash)||[0,0])[1],hier='',vor=true;
+// VOR merkt sich zu jeder Nummer, was im Verlauf direkt davor liegt
+const WEG={},HOCH={},VOR={};let nr=+(/^#schritt-(\d+)$/.exec(location.hash)||[0,0])[1],hier='',vor=true,rueck=null,nin=false;
 const merken=()=>{if($('koerper').hidden)return;st.y=scrollY;if(st.d&&!st.p)st.o=offen()};
-const view=()=>{const h=location.hash.slice(1),w=/^schritt-/.test(h)&&WEG[h.slice(8)],v=VW[h]||'koerper',y=vor?0:HOCH[h];hier=h;vor=false;if(v==='koerper')st=w||{p:'',e:null,d:'',r:0};Q('main>section').forEach(s=>s.hidden=(s.dataset.v||s.id)!==v);
+const view=()=>{const h=location.hash.slice(1),w=/^schritt-/.test(h)&&WEG[h.slice(8)],v=w&&w.nf?'notfall':VW[h]||'koerper',y=vor?0:HOCH[h];hier=h;vor=false;rueck=null;if(v==='koerper')st=w||{p:'',e:null,d:'',r:0};Q('main>section').forEach(s=>s.hidden=(s.dataset.v||s.id)!==v);
  Q('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $(v==='notfall'?'nfig':v==='mischen'?'mfig':'figp').append(Fig.el);if(v==='mischen')rm();if(v==='koerper')zeige();else{halt();clearInterval(demoZ);clearInterval(uhrZ);body.classList.remove('offen','heim','ruhe','uhrv')}if(v==='notfall')notf();
- const z=!y&&h!==v&&VW[h]===v&&$(h);z?z.scrollIntoView({block:'start',behavior:'instant'}):scrollTo({top:y||0,behavior:'instant'});
- if(v==='koerper'&&(st.p||st.d||st.r||st.u))info.querySelector('h2').focus({preventScroll:true})};
+ $(v==='notfall'?'nfig':v==='mischen'?'mfig':'figp').append(Fig.el);if(v==='mischen')rm();if(v==='koerper')zeige();else{halt();clearInterval(demoZ);clearInterval(uhrZ);body.classList.remove('offen','heim','ruhe','uhrv')}if(v==='notfall'){nf=w?w.nf:'start';notf()}
+ const z=nin?$('ndu'):!y&&h!==v&&VW[h]===v&&$(h);z?z.scrollIntoView({block:'start',behavior:'instant'}):scrollTo({top:y||0,behavior:'instant'});HOCH[h]=scrollY;
+ if(v==='koerper'&&(st.p||st.d||st.r||st.u))info.querySelector('h2').focus({preventScroll:true});else if(nin||w&&w.nf)$('nk').querySelector('h3').focus({preventScroll:true});nin=false};
 const geh=h=>{merken();vor=true;if(location.hash==='#'+h)view();else location.hash=h};
-const zu=(s,y)=>{merken();WEG[++nr]=s;vor=!y;HOCH['schritt-'+nr]=y;location.hash='schritt-'+nr};
-const zuS=(p,e,x)=>{if(e&&!ok({e}))wer('a');const c=x||st.d,d=c&&(e?hat(e,c):bei(p).some(o=>hat(o.e,c)))?c:'';zu({p,e,d,r:0,von:$('koerper').hidden?undefined:st.u||st.r?st:d&&(x?{p:'',e:null,d,r:0,v:0}:st.p?st.von:st)})},zuD=d=>zu({p:'',e:null,d,r:0,v:0}),zuR=()=>zu({p:'',e:null,d:'',r:1,von:st.u&&!$('koerper').hidden?st:undefined}),zuM=(a,b,c='')=>{$('a').value=a;$('b').value=b;$('c').value=c;geh('mischen')};
+const zu=(s,y)=>{merken();WEG[++nr]=s;VOR['schritt-'+nr]=location.hash.slice(1);vor=!y;HOCH['schritt-'+nr]=y;location.hash='schritt-'+nr};
+// Zurück heißt zurück: Liegt das Ziel schon im Verlauf, geht es genau dorthin. Sonst dreht man sich mit der Zurück-Taste im Kreis
+const nach=(ist,sonst,oben)=>{if(rueck)return;let h=location.hash.slice(1),k=0;while((h=VOR[h])!==undefined){k++;if(ist(WEG[h.slice(8)],h)){merken();const a=rueck={};vor=!!oben;history.go(-k);setTimeout(()=>{if(rueck===a){rueck=null;sonst()}},700);return}}sonst()};
+const zuH=n=>n==='start'?geh('notfall'):zu({nf:n});
+const zuS=(p,e,x)=>{if(e&&!ok({e}))wer('a');const c=x||st.d,d=c&&(e?hat(e,c):bei(p).some(o=>hat(o.e,c)))?c:'';zu({p,e,d,r:0,von:$('koerper').hidden?undefined:st.u||st.r?st:d&&(x?{p:'',e:null,d,r:0,v:0}:st.p?st.von:st)})},zuD=d=>zu({p:'',e:null,d,r:0,v:0,von:$('koerper').hidden?VW[hier]==='substanzen'?{h:hier}:undefined:st.u?st:undefined}),zuR=()=>zu({p:'',e:null,d:'',r:1,von:st.u&&!$('koerper').hidden?st:undefined}),zuM=(a,b,c='')=>{$('a').value=a;$('b').value=b;$('c').value=c;geh('mischen')};
 addEventListener('hashchange',view);addEventListener('scroll',()=>{HOCH[hier]=scrollY},{passive:true});try{history.scrollRestoration='manual'}catch{}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-fig],[data-z],[data-o],[data-d],[data-mx],[data-nf],[data-ruhe],[data-uhr],[role=tab],[data-r],[data-st],#go,a[href^="#"]');if(!t)return;const s=t.dataset;
- if(s.fig){const in_=info.contains(t);wer(s.fig);if(in_){scrollTo({top:0,behavior:'instant'});$('wer').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}else if(s.z)zuS(s.z);else if(s.o){const o=alle[s.o];zuS(o.p,o.e)}else if(s.d)zuD(s.d);else if(s.mx)zuM(...s.mx.split(','));else if(s.nf){nf=s.nf;geh('notfall')}else if(s.ruhe)zuR();else if(s.uhr)zuU(KU[s.uhr]?s.uhr:'')
+ if(s.fig){const in_=info.contains(t);wer(s.fig);if(in_){scrollTo({top:0,behavior:'instant'});$('wer').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}else if(s.z)zuS(s.z);else if(s.o){const o=alle[s.o];zuS(o.p,o.e)}else if(s.d)zuD(s.d);else if(s.mx)zuM(...s.mx.split(','));else if(s.nf)zuH(s.nf);else if(s.ruhe)zuR();else if(s.uhr)zuU(KU[s.uhr]?s.uhr:'')
  else if(t.getAttribute('role')==='tab'){st.e=reit[+t.id.slice(1)];artikel();if(innerWidth<900)scrollTo({top:0,behavior:'instant'})}
  else if(s.r){st.v=+s.r;spieler()}else if(s.st){halt();schritt(+s.st)}else if(t.id==='go'){if(spielt){halt();schritt(pi)}else{spielt=true;schritt(pi>=4?0:pi)}}
  else{merken();vor=true;if(t.hash===location.hash)view()}});
 $('labs').addEventListener('keydown',e=>{const z=e.target.closest('.lab');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zuS(z.dataset.z)}});
 info.addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='tab')return;const j={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!j)return;e.preventDefault();st.e=reit[(reit.indexOf(st.e)+j+reit.length)%reit.length];artikel();$('r'+reit.indexOf(st.e)).focus()});
-$('zur').addEventListener('click',()=>{st.von?zu(st.von,st.von.y):geh('koerper')});
+// Ein Doppeltipp soll nicht gleich zwei Seiten zurückgehen
+$('zur').addEventListener('click',e=>{if(e.detail>1)return;const v=st.von;uAus()?uWahl():v&&v.h?nach((w,h)=>h===v.h,()=>geh(v.h)):v?nach(w=>w===v,()=>zu(v,v.y)):nach((w,h)=>!w&&(VW[h]||'koerper')==='koerper',()=>geh('koerper'),1)});
 // ---- Drogenliste
 $('reihe').innerHTML=GR[0][1].split(' ').map(i=>`<button class="chip" data-d="${i}" aria-pressed="false">${KU[i]}</button>`).join('')+'<a class="chip" href="#substanzen" style="text-decoration:none;display:flex;align-items:center">Alle Drogen</a>';
 $('subs').innerHTML=GR.map(([g,k])=>`<h3 class="gr">${g}</h3><div class="kacheln">${k.split(' ').map(i=>`<button class="kachel" data-d="${i}"><b>${KU[i]}</b><small>${DA[i]||''}</small><span>${WI[i][2]}</span></button>`).join('')}</div>`).join('');

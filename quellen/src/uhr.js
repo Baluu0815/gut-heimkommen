@@ -6,7 +6,8 @@ const PM='https://pmc.ncbi.nlm.nih.gov/articles/',PB='https://pubmed.ncbi.nlm.ni
 const UQ={mdma:PM+'PMC6969135/',speed:[PM+'PMC6969135/',PB+'3663788/'],koka:PB+'10983846/',mmc4:PM+'PMC5026738/',mmc:PM+'PMC12449331/',keta:PM+'PMC5869899/',lsd:[PM+'PMC9018810/',PM+'PMC6969135/'],pilz:PM+'PMC9018810/',cb:PB+'37253161/',can:PM+'PMC8221366/',dmt:PM+'PMC13039932/'};
 // Hier zählt nicht die Uhrzeit
 const UN={ghb:'Meistens wirkt es 1 bis 3 Stunden, danach bist du noch zwei bis vier Stunden benommen. Das Gefährliche ist aber, dass jemand ganz plötzlich weg sein kann.',alk:'Dein Körper baut rund 0,15 Promille pro Stunde ab, schneller geht es nicht. Und nach dem letzten Glas kann es noch eine Weile stärker werden.',benzo:'Je nach Mittel 4 bis über 12 Stunden, und benommen kannst du noch viel länger sein.',opi:'Es kann stundenlang dauern, und der Atem kann auch später noch aussetzen.',nita:'Auch wer wieder aufwacht, kann noch einmal aufhören zu atmen.',tram:'Es kommt verzögert und dauert mehrere Stunden. Dazu drohen Krampfanfälle.',prega:'Es kommt verzögert und dauert viele Stunden.',dxm:'Der Rausch kann bis zu 6 Stunden dauern. Steckt Paracetamol in der Packung, kommt die Gefahr aber erst Tage später. Ruf gleich 01 406 43 43 an, auch wenn es dir gut geht.',nbom:'Das ist kaum erforscht und dauert viele Stunden. Nicht allein bleiben, bis alles vorbei ist.',pmma:'Es kommt später als MDMA und dauert viele Stunden. Die Gefahr ist die Hitze.',nacht:'Es dauert unberechenbar lang. Das gehört ins Spital: 144 anrufen.'};
-const uh={d:'',v:-1,t:0};let blick=null,uf='';
+// uh: was gerade gewählt ist. ul: die letzte fertige Uhr, damit man sie nach einem Ausflug nicht neu stellen muss
+const U0={d:'',v:-1,t:0},uh={...U0};let blick=null,uf='',ul=null;
 const RO={Nase:'über die Nase',Schlucken:'geschluckt',Rauchen:'geraucht',Essen:'gegessen',Einatmen:'eingeatmet'};
 const UI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2.500"/></svg>';
 const uZ=()=>UZ[uh.d][uh.v],uJ=()=>(Date.now()-uh.t)/6e4;
@@ -37,17 +38,18 @@ const bergBild=z=>{const f=uH(z),T=uT(z),kurz=z[5]<=100,L=[...Array(113).keys()]
 const uSt=z=>z[5]>240?30:z[5]>100?15:5,uR=(ms,s)=>Math.ceil(ms/6e4/s-.01)*s*6e4,mi=m=>m<=0?0:m<=10?Math.ceil(m):Math.ceil(m/5)*5;
 const uDa=m=>m>=120?'zwei Stunden':m>=90?'eineinhalb Stunden':m>=60?'einer Stunde':m>=45?'einer Dreiviertelstunde':m>=30?'einer halben Stunde':'';
 const zeitChips=z=>(z[5]<=30?[0,2,5,10,15,20,30,60]:z[5]<=250?[0,15,30,45,60,90,120,180,240]:z[5]<=900?[0,30,60,120,180,240,300,360,480,720,1440]:[0,60,120,240,360,480,720,1080,1440,2160]).map(m=>`<button class="chip" data-ut="${m}">${!m?'gerade eben':m<60?`vor ${m} Min.`:m===90?'vor 1½ Std.':m<1440?`vor ${m/60} Std.`:m===1440?'vor 1 Tag':'vor 1½ Tagen'}</button>`).join('');
-const gewaehlt=()=>{const a=[['d',KU[uh.d]]];if(UZ[uh.d]&&UZ[uh.d].length>1&&uh.v>=0)a.push(['v',W[uh.d].v[uh.v][0]]);if(uh.t)a.push(['t',(wt(uh.t)?wt(uh.t)+' ':'')+uz(uh.t,1)]);
+const uS=t=>(wt(t)?wt(t)+' ':'')+uz(t,1),gewaehlt=()=>{const a=[['d',KU[uh.d]]];if(UZ[uh.d]&&UZ[uh.d].length>1&&uh.v>=0)a.push(['v',W[uh.d].v[uh.v][0]]);if(uh.t)a.push(['t',uS(uh.t)]);
  return`<div class="ugw"><span>Zum Ändern antippen</span>${a.map(([k,n])=>`<button class="chip" data-ua="${k}" aria-label="${n}, ändern">${n}</button>`).join('')}</div>`};
-const uFrage=(h,p,x)=>{Fig.set('frag','ruhig',CAM.oben);info.innerHTML=`<h2 tabindex="-1">${h}</h2>${uh.d?gewaehlt():''}${p}${x}`};
+const weiter=()=>!ul||uh.d&&uh.d!==ul.d||uP(UZ[ul.d][ul.v],(Date.now()-ul.t)/6e4)>6?'':`<button class="bt uhb uwe" data-ul="1">${UI}Uhr läuft noch: ${KU[ul.d]} seit ${uS(ul.t)}</button>`;
+const uFrage=(h,p,x)=>{Fig.set('frag','ruhig',CAM.oben);info.innerHTML=`<h2 tabindex="-1">${h}</h2>${uh.d?gewaehlt():''}${p}${x}${weiter()}`};
 const dChips=k=>`<div class="chips">${k.split(' ').map(i=>`<button class="chip" data-ud="${i}">${KU[i]}</button>`).join('')}</div>`;
-const uhr=()=>{clearInterval(uhrZ);blick=null;uf='';Fig.weg();Fig.nah(true);const {d}=uh,z=UZ[d];
+const uhr=()=>{clearInterval(uhrZ);blick=null;uf='';Object.assign(uh,U0,st.w);Fig.weg();Fig.nah(true);const {d}=uh,z=UZ[d];
  if(!d)return uFrage('Wann ist es vorbei?','<p class="warum" style="margin:6px 0 16px">Was hast du genommen?</p>',dChips(GR[0][1])+`<div class="neb" style="margin-top:14px"><details><summary>Was anderes</summary>${dChips(GR.slice(1).map(g=>g[1]).join(' '))}</details></div>`);
  if(!z)return uhrNein();
  if(z.length<2)uh.v=0;
  if(uh.v<0)return uFrage('Wie genommen?','',`<div class="chips gro">${W[d].v.map((v,i)=>`<button class="chip" data-uv="${i}">${v[0]}</button>`).join('')}</div>`);
  if(!uh.t)return uFrage('Wann zuletzt?','<p style="margin-bottom:14px">Nachgelegt? Dann zählt das letzte Mal. Unsicher? Nimm die spätere Zeit.</p>',`<div class="chips">${zeitChips(z[uh.v])}</div><form class="uge" id="uge"><label for="ugz">Oder genau um</label><input type="time" id="ugz" value="${uz(Date.now(),1).padStart(5,'0')}" required><button class="bt">Los</button></form>`);
- uhrBerg()};
+ ul={...uh};uhrBerg()};
 const SOSK=t=>`<div class="hol sos"><h4>Nicht auf die Uhr warten</h4><p>${t}</p><a class="bt" href="tel:144">144 anrufen</a><button class="bt zw" data-nf="start">Schritt für Schritt</button></div>`;
 const uhrNein=()=>{const d=uh.d,dep=G.dep.includes(d);Fig.set(WI[d][1],WI[d][0],CAM.oben);
  info.innerHTML=`<h2 tabindex="-1">Da hilft keine Uhr</h2>${gewaehlt()}<p class="warum">${ruf(UN[d])}</p>
@@ -71,7 +73,7 @@ const uTick=()=>{const z=uZ(),j=uJ(),t=blick===null?j:blick,T=uT(z),f=uP(z,t),ku
  $t('ugh',blick===null?UT[f][0]:kurz?`Nach ${Math.round(t)} Minuten ${UT[f][1]}`:`${wt(wann)?`Am ${wt(wann)} um ${uz(wann)}`:geg(wann,1)} ${UT[f][1]}`);
  $('ugi').hidden=blick!==null||j>=z[5];$('ugj').hidden=blick===null;for(const i of['ugb','ugc'])$(i).hidden=blick!==null;
  const n=uP(z,j);
- $t('uga',n<5?(kurz?`Vorbei ist es meistens in ${m(4)} bis ${m(5)} Minuten.`:`Vorbei ist es meistens ${zwi(A(4),A(5))}.`):n===5?(kurz?`In höchstens ${m(5)} Minuten ist es meistens vorbei.`:`Spätestens ${geg(A(5))} ist es meistens vorbei.`):n===6?'Der Rausch ist meistens vorbei, dein Körper braucht noch.':'Der Rausch und das Danach sind meistens durch.');
+ $t('uga',KU[uh.d]+': '+(n<5?(kurz?`meistens vorbei in ${m(4)} bis ${m(5)} Minuten.`:`meistens vorbei ${zwi(A(4),A(5))}.`):n===5?(kurz?`in höchstens ${m(5)} Minuten meistens vorbei.`:`spätestens ${geg(A(5))} meistens vorbei.`):n===6?'Der Rausch ist meistens vorbei, dein Körper braucht noch.':'Der Rausch und das Danach sind meistens durch.'));
  const nn='Nicht nachlegen, sonst geht der Berg von vorn los.',d=uh.d;
  $t('ugb',ruf([`Noch nichts gespürt? Nicht nachlegen.${uDa(z[1])?` Es kann bis zu ${uDa(z[1])} dauern, bis was kommt.`:''}${d==='mdma'?' Kommt gar nichts, könnte es PMMA sein.':''}`,
   `Am stärksten ist es meistens ${kurz?'in ein paar Minuten':zwi(A(2),A(3))}. Such dir einen guten Platz und wen, der bei dir bleibt.`,
@@ -90,9 +92,11 @@ const uPunkt=e=>{const r=$('ubg').querySelector('svg').getBoundingClientRect(),z
 info.addEventListener('pointermove',e=>{if(!uZieh||uZieh.id!==e.pointerId||!$('ubg'))return;if(Math.abs(e.clientX-uZieh.x)>6)uZieh.an=true;if(uZieh.an)uPunkt(e)});
 info.addEventListener('pointerup',e=>{if(uZieh&&$('ubg')&&!uZieh.an)uPunkt(e);uZieh=null});info.addEventListener('pointercancel',()=>{if(uZieh&&$('ubg')){blick=uZieh.alt;uTick()}uZieh=null});
 info.addEventListener('input',e=>{if(e.target.id==='ugr')uSchau(+e.target.value)});
-const uNeu=()=>{uhr();scrollTo({top:0,behavior:'instant'});info.querySelector('h2').focus({preventScroll:true})};
-const zuU=d=>{if(d&&d!==uh.d)Object.assign(uh,{d,v:-1,t:0});const von=!$('koerper').hidden&&(st.r||st.d&&!st.p)?st:undefined;zu({p:'',e:null,d:'',r:0,u:1,von})};
-info.addEventListener('click',e=>{const t=e.target.closest('[data-ud],[data-uv],[data-ut],[data-ua],#ugj');if(!t)return;const s=t.dataset;
- if(s.ud)Object.assign(uh,{d:s.ud,v:-1,t:0});else if(s.uv)uh.v=+s.uv;else if(s.ut)uh.t=Date.now()-s.ut*6e4;else if(s.ua)Object.assign(uh,s.ua==='d'?{d:'',v:-1,t:0}:s.ua==='v'?{v:-1}:{t:0});else{blick=null;uTick();$('ugh').focus({preventScroll:true});return}uNeu()});
-info.addEventListener('submit',e=>{e.preventDefault();const [h,m]=$('ugz').value.split(':').map(Number);if(isNaN(m))return;const t=new Date();t.setHours(h,m,0,0);if(t-Date.now()>6e4)t.setDate(t.getDate()-1);uh.t=Math.min(+t,Date.now());uNeu()});
+// Von außen beginnt die Uhr jedes Mal bei der Auswahl. Jede Antwort ist ein eigener Schritt, so führt Zurück zur Frage davor und nicht gleich ganz hinaus
+const zuU=d=>zu({p:'',e:null,d:'',r:0,u:1,von:!$('koerper').hidden&&(st.r||st.d&&!st.p)?st:undefined,w:{...U0,d:d||''}}),uGeh=w=>zu({...st,w:{...uh,...w}});
+// Zurück zur Auswahl. Nur wer von der Seite dieser Droge kam, geht oben links wieder dorthin
+const uWahl=()=>nach(w=>w&&w.u&&!(w.w&&w.w.d),()=>uGeh(U0),1),uAus=()=>!!(st.u&&st.w&&st.w.d)&&!(st.von&&st.von.d===st.w.d);
+info.addEventListener('click',e=>{const t=e.target.closest('[data-ud],[data-uv],[data-ut],[data-ua],[data-ul],#ugj');if(!t)return;const s=t.dataset;
+ if(s.ud)uGeh({...U0,d:s.ud});else if(s.uv)uGeh({v:+s.uv});else if(s.ut)uGeh({t:Date.now()-s.ut*6e4});else if(s.ul)uGeh(ul);else if(s.ua==='d')uWahl();else if(s.ua)uGeh(s.ua==='v'?{v:-1}:{t:0});else{blick=null;uTick();$('ugh').focus({preventScroll:true})}});
+info.addEventListener('submit',e=>{e.preventDefault();const [h,m]=$('ugz').value.split(':').map(Number);if(isNaN(m))return;const t=new Date();t.setHours(h,m,0,0);if(t-Date.now()>6e4)t.setDate(t.getDate()-1);uGeh({t:Math.min(+t,Date.now())})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.u&&uh.t&&$('umm')){blick=null;uTick()}});

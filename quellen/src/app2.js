@@ -22,7 +22,8 @@ Q('[data-bis]').forEach(e=>{if(HEUTE>=e.dataset.bis)e.remove()});
 const liste=h=>`<ol>${h.map(x=>`<li><span>${x.replace('144 anrufen','<a href="tel:144">144 anrufen</a>')}</span></li>`).join('')}</ol>`;
 const notf=()=>{const s=NF[nf];Fig.weg();Fig.nah(true);Fig.set(s.f[0],s.f[1],CAM[s.f[2]]);
  $('nk').innerHTML=`<h3 tabindex="-1">${s.t}</h3>${s.h?`<div class="tun" style="margin-top:6px">${liste(s.h)}</div>`:''}${s.x?`<p class="xx">${s.x}</p>`:''}<div class="nopt">${s.o.map(([t,z,r])=>`<button class="bt${r?' rot':''}" data-ns="${z}">${t}</button>`).join('')}${nf!=='start'?'<button class="bt zw" data-ns="start">Von vorn</button>':''}</div>`};
-$('nk').addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(b){nf=b.dataset.ns;notf();$('ndu').scrollIntoView({block:'start',behavior:'instant'});$('nk').querySelector('h3').focus({preventScroll:true})}});
+// Auch hier ist jede Antwort ein eigener Schritt: Zurück geht zur Frage davor, und von außen beginnt es immer bei der ersten
+$('nk').addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!b||rueck)return;nin=true;const n=b.dataset.ns;n==='start'?nach((w,h)=>h==='notfall',()=>geh('notfall')):zu({nf:n})});
 $('steps').innerHTML=Object.values(NF).filter(s=>s.k).map(s=>`<details><summary>${s.k}</summary><div class="tun">${liste(s.h)}</div><p>${s.x}</p></details>`).join('');
 // ---- Suche: läuft nur auf diesem Gerät. Verzeiht Tippfehler
 const N=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();
@@ -56,7 +57,7 @@ let hits=[];
 const seek=()=>{const q=N($('frage').value),H=$('hits'),m=$('msg');H.innerHTML='';m.textContent='';hits=[];if(q.length<2)return;
  const add=(n,f,c='')=>{const b=document.createElement('button');b.className='chip '+c;b.textContent=n;b.addEventListener('click',f);H.append(b);hits.push(f)};
  if(reS.test(q)){m.textContent='Du musst da nicht allein durch. Telefonseelsorge 142, unter 18 auch Rat auf Draht 147, beide rund um die Uhr und gratis. Bei akuter Gefahr 144.';H.innerHTML='<a class="chip s" href="tel:142">142 anrufen</a>';add('Alle Nummern',()=>geh('beratung'));return}
- if(reN.test(q)){H.innerHTML='<a class="chip s" href="tel:144">144 anrufen</a>';add('Erste Hilfe, Schritt für Schritt',()=>{nf='start';geh('notfall')},'s');m.textContent='Das kann ein Notfall sein. Im Zweifel jetzt 144 anrufen.'}
+ if(reN.test(q)){H.innerHTML='<a class="chip s" href="tel:144">144 anrufen</a>';add('Erste Hilfe, Schritt für Schritt',()=>geh('notfall'),'s');m.textContent='Das kann ein Notfall sein. Im Zweifel jetzt 144 anrufen.'}
  const ko=KOMBI.find(k=>k[0].split('|').some(n=>` ${q} `.includes(` ${n} `)));
  if(ko){add(`${KU[ko[1]]} mit ${KU[ko[2]]}: Was passiert?`,()=>zuM(ko[1],ko[2]),'d');ko.slice(1).forEach(i=>add(KU[i],()=>zuD(i),'d'));return}
  if(/fliegenpilz|amanita|muscimol/.test(q)){m.textContent='Fliegenpilz ist kein Zauberpilz, sondern giftig. Vergiftungsinformation 01 406 43 43, rund um die Uhr. Bei Krampf oder Bewusstlosigkeit 144.';H.insertAdjacentHTML('beforeend','<a class="chip s" href="tel:+4314064343">01 406 43 43 anrufen</a>');return}
@@ -83,9 +84,9 @@ $('frage').addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[0]){e.prevent
 // ---- Kommt ein Update, während die Seite offen ist, lädt sie neu. Dann geht es in der Ersten Hilfe oder beim Atmen dort weiter, wo man war
 // Weitergereicht wird nur der Ort, nie eine Droge, eine Beschwerde oder eine Uhrzeit
 {const hot=self.claude&&self.claude.hot;let an=false;for(const x of['pointerdown','keydown'])addEventListener(x,()=>{an=true},{capture:true,once:true});
-const wo=()=>({o:VW[hier]&&VW[hier]!=='koerper'?hier:st.r?'ruhe':st.u?'uhr':'',s:VW[hier]==='notfall'?nf:'',y:Math.round(scrollY)});
+const wo=()=>{const o=(WEG[hier.slice(8)]||{}).nf?'notfall':VW[hier]&&VW[hier]!=='koerper'?hier:st.r?'ruhe':st.u?'uhr':'';return{o,s:VW[o]==='notfall'?nf:'',y:Math.round(scrollY)}};
 const fort=d=>{if(an||!d||!d.o)return;const y=+d.y||0;if(d.o==='ruhe'||d.o==='uhr')return zu({p:'',e:null,d:'',r:+(d.o==='ruhe'),u:+(d.o==='uhr')},d.o==='ruhe'?y:0);
- if(!Object.hasOwn(VW,d.o))return;if(Object.hasOwn(NF,d.s))nf=d.s;HOCH[d.o]=y;vor=!y;if(location.hash==='#'+d.o)view();else location.hash=d.o};
+ if(!Object.hasOwn(VW,d.o))return;if(d.o==='notfall'&&d.s!=='start'&&Object.hasOwn(NF,d.s))return zu({nf:d.s},y);HOCH[d.o]=y;vor=!y;if(location.hash==='#'+d.o)view();else location.hash=d.o};
 const dann=d=>document.readyState==='complete'?fort(d):addEventListener('load',()=>setTimeout(fort,0,d));if(hot)try{hot.snapshot(wo);hot.ready?hot.ready(dann):dann(hot.data)}catch{}}
 // ---- Uhr auf der Bühne: wie spät es gerade ist, damit die Zeiten vom Berg einen Anker haben
 const jz=document.getElementById('jetzt');

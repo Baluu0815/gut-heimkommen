@@ -141,6 +141,9 @@ dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0}
 .ndu{display:grid;gap:0;margin-top:18px;border-radius:22px;overflow:hidden;background:var(--card)}#nfig{height:34svh;min-height:210px;background:var(--buehne)}#nk{padding:20px 20px 24px}#nk h3{font-size:32px;margin-bottom:8px}#nk ol,#nk p{margin-top:8px;font-size:18px}#nk .xx{font-weight:600}
 .nopt{display:grid;gap:9px;margin-top:18px}.nopt .bt{width:100%;font-size:18px}.steps .tun{margin:0 0 6px}.steps ol{padding-bottom:4px}.nopt .bt.zw{background:none;color:var(--ink);border:2px solid var(--line)}
 @media(min-width:760px){.ndu{grid-template-columns:1fr 1fr}#nfig{height:auto;min-height:420px}}
+/* Am kleinen Handy müssen Frage und Antwort ohne Wischen zu sehen sein */
+@media(max-width:759px) and (max-height:740px){#notfall h2{font-size:clamp(19px,6.400vw,28px)}#nfig{height:24svh;min-height:150px}#nk h3{font-size:clamp(23px,7.400vw,30px)}}
+@media(max-width:400px){.rufe br{display:none}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 34px;margin-top:10px}.steps details{border-bottom:1px solid var(--line)}.steps p{padding-bottom:14px}
 footer{border-top:1px solid var(--line);font-size:15px}footer .in{max-width:1180px;margin-inline:auto;padding:24px max(4vw,16px) 40px}footer p+p{margin-top:10px}footer p{max-width:80ch}
 .zuviel{width:100%;border:0;border-radius:18px;background:#1f7d72;color:#fff;padding:14px 18px;min-height:72px;display:flex;align-items:center;gap:14px;text-align:left;font-size:16px;line-height:1.3}.zwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}.uhrg{background:var(--card);color:var(--ink)}.zuviel b{display:block;font:800 23px/1.15 var(--eng);margin-bottom:2px}.zuviel svg{flex:none;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round}
@@ -168,8 +171,8 @@ footer{border-top:1px solid var(--line);font-size:15px}footer .in{max-width:1180
 .heim #jetzt{right:auto;left:146px}
 @media(min-width:900px){.heim #jetzt{left:14px;top:92px}}
 #uhrk{position:absolute;right:10px;top:66.300%;translate:0 -50%;z-index:3;border:2px solid light-dark(#22103d,#a78bf5);border-radius:26px;background:var(--card);color:var(--ink);padding:6px 15px 6px 11px;min-height:52px;font:800 18px/1.1 var(--eng);text-align:left;display:none;align-items:center;gap:8px}.heim #uhrk{display:flex}@media(min-width:900px){.heim #uhrk{display:none}}
-#uhrk svg,.uhb svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.uhb{margin-top:4px}
-.ugh{font-size:clamp(28px,7.600vw,36px);min-height:2.160em;display:grid;align-content:end}@media(max-width:899px) and (min-height:561px){.uhrv .buehne{height:36svh;min-height:210px}}.uga{font:800 21px/1.25 var(--eng);margin-top:6px}
+#uhrk svg,.uhb svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.uhb{margin-top:4px}.uwe{margin-top:20px;background:none;color:var(--ink);border:2px solid var(--line)}
+.ugh{font-size:clamp(28px,7.600vw,36px);min-height:2.160em;display:grid;align-content:end}@media(max-width:899px) and (min-height:561px){.uhrv .buehne{height:36svh;min-height:210px}}.uga{font:800 21px/1.25 var(--eng);margin-top:6px;text-wrap:balance}
 .berg{position:relative;background:var(--card);border-radius:18px;margin:14px 0 8px;max-width:560px!important;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none}.berg:active{cursor:grabbing}.berg:has(:focus-visible){outline:3px solid light-dark(#a03a10,#ff8a5c);outline-offset:2px}
 .berg svg{display:block;width:100%;height:auto}.berg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .berg text{font:800 16px var(--eng);fill:var(--ink)}.berg .uno{font:600 15px var(--eng)}
@@ -519,7 +522,7 @@ footer{border-top:1px solid var(--line);font-size:15px}footer .in{max-width:1180
 </ul></div></section>
 
 <section id="notfall"><div class="in"><h2>Jemandem geht es schlecht</h2>
-<a class="rufe" href="tel:144"><b>144</b><span>Rettung anrufen, Handy auf Lautsprecher.<br>Im Zweifel immer. Das ist nie peinlich.</span></a>
+<a class="rufe" href="tel:144"><b>144</b><span>Rettung anrufen, Handy auf Lautsprecher. <br>Im Zweifel immer. Das ist nie peinlich.</span></a>
 <div class="ndu" id="ndu"><div id="nfig"></div><div id="nk" aria-live="polite"></div></div>
 <div class="zwei"><div><h3>Das sagst du der Rettung</h3><ul><li>Wo ihr seid, möglichst genau</li><li>Ist die Person wach, atmet sie?</li><li>Was, wie viel und wann genommen wurde, auch Alkohol und Medikamente</li><li>Reste und Verpackung mitgeben</li></ul></div>
 <div id="aerger"><h3>Angst vor Ärger?</h3><p>Rettungsleute haben Schweigepflicht. Sie wollen wissen, was drin ist, damit sie richtig helfen. Mehr nicht.</p><p class="q"><a href="https://www.rechteasy.at/bundesrecht/bundesgesetze/sang/para-6/" target="_blank" rel="noreferrer">Sanitätergesetz § 6 zum Nachlesen</a></p><h3 style="margin-top:26px">Und wenn die Polizei kommt?</h3>
@@ -1090,30 +1093,35 @@ const droge=()=>{const i=st.d,[,n,,,o,w,a,l]=S.find(s=>s[0]===i),p2=partner(i,2)
  ${SRC[i]?`<p class="q">Zum Nachlesen: ${[SRC[i],SRC2[i]].flat().filter(Boolean).map(link).join(', ')}</p>`:''}`;if(st.o)klapp(st.o);spieler()};
 // ---- Umschalten
 const zeige=()=>{halt();messen();clearInterval(demoZ);clearInterval(uhrZ);Q('.lab').forEach(l=>l.style.opacity='');const auf=!!(st.p||st.d||st.r||st.u);if(auf){$('frage').value='';$('hits').innerHTML='';$('msg').textContent=''}body.classList.toggle('ruhe',!!st.r);body.classList.toggle('uhrv',!!st.u);body.classList.toggle('offen',auf);body.classList.toggle('heim',!auf);
- $('zur').hidden=!auf;$('zur').querySelector('span').textContent=st.p&&st.d?'Zurück zu '+KU[st.d]:st.von?st.von.d?'Zurück zu '+KU[st.von.d]:'Zurück':'Ganzer Körper';
+ $('zur').hidden=!auf;$('zur').querySelector('span').textContent=uAus()?'Andere Droge':st.p&&st.d?'Zurück zu '+KU[st.d]:st.von?st.von.d?'Zurück zu '+KU[st.von.d]:st.von.u?'Zurück zur Uhr':st.von.h?'Alle Drogen':'Zurück':'Ganzer Körper';
  Q('#reihe [data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===st.d));
  st.u?uhr():st.r?ruheKarte():st.p?stelle():st.d?droge():heim()};
 const VW={koerper:'koerper',substanzen:'substanzen',drogen:'substanzen',mischen:'mischen',supplements:'supplements',tipps:'tipps',ablauf:'tipps',vorerk:'tipps',testen:'tipps',beratung:'tipps',notfall:'notfall',aerger:'notfall'};
 // Jeder Schritt bekommt nur eine Nummer in der Adresse. So geht die Zurück-Taste, und im Verlauf steht nicht, was du angeschaut hast
-const WEG={},HOCH={};let nr=+(/^#schritt-(\d+)$/.exec(location.hash)||[0,0])[1],hier='',vor=true;
+// VOR merkt sich zu jeder Nummer, was im Verlauf direkt davor liegt
+const WEG={},HOCH={},VOR={};let nr=+(/^#schritt-(\d+)$/.exec(location.hash)||[0,0])[1],hier='',vor=true,rueck=null,nin=false;
 const merken=()=>{if($('koerper').hidden)return;st.y=scrollY;if(st.d&&!st.p)st.o=offen()};
-const view=()=>{const h=location.hash.slice(1),w=/^schritt-/.test(h)&&WEG[h.slice(8)],v=VW[h]||'koerper',y=vor?0:HOCH[h];hier=h;vor=false;if(v==='koerper')st=w||{p:'',e:null,d:'',r:0};Q('main>section').forEach(s=>s.hidden=(s.dataset.v||s.id)!==v);
+const view=()=>{const h=location.hash.slice(1),w=/^schritt-/.test(h)&&WEG[h.slice(8)],v=w&&w.nf?'notfall':VW[h]||'koerper',y=vor?0:HOCH[h];hier=h;vor=false;rueck=null;if(v==='koerper')st=w||{p:'',e:null,d:'',r:0};Q('main>section').forEach(s=>s.hidden=(s.dataset.v||s.id)!==v);
  Q('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $(v==='notfall'?'nfig':v==='mischen'?'mfig':'figp').append(Fig.el);if(v==='mischen')rm();if(v==='koerper')zeige();else{halt();clearInterval(demoZ);clearInterval(uhrZ);body.classList.remove('offen','heim','ruhe','uhrv')}if(v==='notfall')notf();
- const z=!y&&h!==v&&VW[h]===v&&$(h);z?z.scrollIntoView({block:'start',behavior:'instant'}):scrollTo({top:y||0,behavior:'instant'});
- if(v==='koerper'&&(st.p||st.d||st.r||st.u))info.querySelector('h2').focus({preventScroll:true})};
+ $(v==='notfall'?'nfig':v==='mischen'?'mfig':'figp').append(Fig.el);if(v==='mischen')rm();if(v==='koerper')zeige();else{halt();clearInterval(demoZ);clearInterval(uhrZ);body.classList.remove('offen','heim','ruhe','uhrv')}if(v==='notfall'){nf=w?w.nf:'start';notf()}
+ const z=nin?$('ndu'):!y&&h!==v&&VW[h]===v&&$(h);z?z.scrollIntoView({block:'start',behavior:'instant'}):scrollTo({top:y||0,behavior:'instant'});HOCH[h]=scrollY;
+ if(v==='koerper'&&(st.p||st.d||st.r||st.u))info.querySelector('h2').focus({preventScroll:true});else if(nin||w&&w.nf)$('nk').querySelector('h3').focus({preventScroll:true});nin=false};
 const geh=h=>{merken();vor=true;if(location.hash==='#'+h)view();else location.hash=h};
-const zu=(s,y)=>{merken();WEG[++nr]=s;vor=!y;HOCH['schritt-'+nr]=y;location.hash='schritt-'+nr};
-const zuS=(p,e,x)=>{if(e&&!ok({e}))wer('a');const c=x||st.d,d=c&&(e?hat(e,c):bei(p).some(o=>hat(o.e,c)))?c:'';zu({p,e,d,r:0,von:$('koerper').hidden?undefined:st.u||st.r?st:d&&(x?{p:'',e:null,d,r:0,v:0}:st.p?st.von:st)})},zuD=d=>zu({p:'',e:null,d,r:0,v:0}),zuR=()=>zu({p:'',e:null,d:'',r:1,von:st.u&&!$('koerper').hidden?st:undefined}),zuM=(a,b,c='')=>{$('a').value=a;$('b').value=b;$('c').value=c;geh('mischen')};
+const zu=(s,y)=>{merken();WEG[++nr]=s;VOR['schritt-'+nr]=location.hash.slice(1);vor=!y;HOCH['schritt-'+nr]=y;location.hash='schritt-'+nr};
+// Zurück heißt zurück: Liegt das Ziel schon im Verlauf, geht es genau dorthin. Sonst dreht man sich mit der Zurück-Taste im Kreis
+const nach=(ist,sonst,oben)=>{if(rueck)return;let h=location.hash.slice(1),k=0;while((h=VOR[h])!==undefined){k++;if(ist(WEG[h.slice(8)],h)){merken();const a=rueck={};vor=!!oben;history.go(-k);setTimeout(()=>{if(rueck===a){rueck=null;sonst()}},700);return}}sonst()};
+const zuH=n=>n==='start'?geh('notfall'):zu({nf:n});
+const zuS=(p,e,x)=>{if(e&&!ok({e}))wer('a');const c=x||st.d,d=c&&(e?hat(e,c):bei(p).some(o=>hat(o.e,c)))?c:'';zu({p,e,d,r:0,von:$('koerper').hidden?undefined:st.u||st.r?st:d&&(x?{p:'',e:null,d,r:0,v:0}:st.p?st.von:st)})},zuD=d=>zu({p:'',e:null,d,r:0,v:0,von:$('koerper').hidden?VW[hier]==='substanzen'?{h:hier}:undefined:st.u?st:undefined}),zuR=()=>zu({p:'',e:null,d:'',r:1,von:st.u&&!$('koerper').hidden?st:undefined}),zuM=(a,b,c='')=>{$('a').value=a;$('b').value=b;$('c').value=c;geh('mischen')};
 addEventListener('hashchange',view);addEventListener('scroll',()=>{HOCH[hier]=scrollY},{passive:true});try{history.scrollRestoration='manual'}catch{}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-fig],[data-z],[data-o],[data-d],[data-mx],[data-nf],[data-ruhe],[data-uhr],[role=tab],[data-r],[data-st],#go,a[href^="#"]');if(!t)return;const s=t.dataset;
- if(s.fig){const in_=info.contains(t);wer(s.fig);if(in_){scrollTo({top:0,behavior:'instant'});$('wer').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}else if(s.z)zuS(s.z);else if(s.o){const o=alle[s.o];zuS(o.p,o.e)}else if(s.d)zuD(s.d);else if(s.mx)zuM(...s.mx.split(','));else if(s.nf){nf=s.nf;geh('notfall')}else if(s.ruhe)zuR();else if(s.uhr)zuU(KU[s.uhr]?s.uhr:'')
+ if(s.fig){const in_=info.contains(t);wer(s.fig);if(in_){scrollTo({top:0,behavior:'instant'});$('wer').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}else if(s.z)zuS(s.z);else if(s.o){const o=alle[s.o];zuS(o.p,o.e)}else if(s.d)zuD(s.d);else if(s.mx)zuM(...s.mx.split(','));else if(s.nf)zuH(s.nf);else if(s.ruhe)zuR();else if(s.uhr)zuU(KU[s.uhr]?s.uhr:'')
  else if(t.getAttribute('role')==='tab'){st.e=reit[+t.id.slice(1)];artikel();if(innerWidth<900)scrollTo({top:0,behavior:'instant'})}
  else if(s.r){st.v=+s.r;spieler()}else if(s.st){halt();schritt(+s.st)}else if(t.id==='go'){if(spielt){halt();schritt(pi)}else{spielt=true;schritt(pi>=4?0:pi)}}
  else{merken();vor=true;if(t.hash===location.hash)view()}});
 $('labs').addEventListener('keydown',e=>{const z=e.target.closest('.lab');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zuS(z.dataset.z)}});
 info.addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='tab')return;const j={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!j)return;e.preventDefault();st.e=reit[(reit.indexOf(st.e)+j+reit.length)%reit.length];artikel();$('r'+reit.indexOf(st.e)).focus()});
-$('zur').addEventListener('click',()=>{st.von?zu(st.von,st.von.y):geh('koerper')});
+// Ein Doppeltipp soll nicht gleich zwei Seiten zurückgehen
+$('zur').addEventListener('click',e=>{if(e.detail>1)return;const v=st.von;uAus()?uWahl():v&&v.h?nach((w,h)=>h===v.h,()=>geh(v.h)):v?nach(w=>w===v,()=>zu(v,v.y)):nach((w,h)=>!w&&(VW[h]||'koerper')==='koerper',()=>geh('koerper'),1)});
 // ---- Drogenliste
 $('reihe').innerHTML=GR[0][1].split(' ').map(i=>`<button class="chip" data-d="${i}" aria-pressed="false">${KU[i]}</button>`).join('')+'<a class="chip" href="#substanzen" style="text-decoration:none;display:flex;align-items:center">Alle Drogen</a>';
 $('subs').innerHTML=GR.map(([g,k])=>`<h3 class="gr">${g}</h3><div class="kacheln">${k.split(' ').map(i=>`<button class="kachel" data-d="${i}"><b>${KU[i]}</b><small>${DA[i]||''}</small><span>${WI[i][2]}</span></button>`).join('')}</div>`).join('');
@@ -1125,7 +1133,8 @@ const PM='https://pmc.ncbi.nlm.nih.gov/articles/',PB='https://pubmed.ncbi.nlm.ni
 const UQ={mdma:PM+'PMC6969135/',speed:[PM+'PMC6969135/',PB+'3663788/'],koka:PB+'10983846/',mmc4:PM+'PMC5026738/',mmc:PM+'PMC12449331/',keta:PM+'PMC5869899/',lsd:[PM+'PMC9018810/',PM+'PMC6969135/'],pilz:PM+'PMC9018810/',cb:PB+'37253161/',can:PM+'PMC8221366/',dmt:PM+'PMC13039932/'};
 // Hier zählt nicht die Uhrzeit
 const UN={ghb:'Meistens wirkt es 1 bis 3 Stunden, danach bist du noch zwei bis vier Stunden benommen. Das Gefährliche ist aber, dass jemand ganz plötzlich weg sein kann.',alk:'Dein Körper baut rund 0,15 Promille pro Stunde ab, schneller geht es nicht. Und nach dem letzten Glas kann es noch eine Weile stärker werden.',benzo:'Je nach Mittel 4 bis über 12 Stunden, und benommen kannst du noch viel länger sein.',opi:'Es kann stundenlang dauern, und der Atem kann auch später noch aussetzen.',nita:'Auch wer wieder aufwacht, kann noch einmal aufhören zu atmen.',tram:'Es kommt verzögert und dauert mehrere Stunden. Dazu drohen Krampfanfälle.',prega:'Es kommt verzögert und dauert viele Stunden.',dxm:'Der Rausch kann bis zu 6 Stunden dauern. Steckt Paracetamol in der Packung, kommt die Gefahr aber erst Tage später. Ruf gleich 01 406 43 43 an, auch wenn es dir gut geht.',nbom:'Das ist kaum erforscht und dauert viele Stunden. Nicht allein bleiben, bis alles vorbei ist.',pmma:'Es kommt später als MDMA und dauert viele Stunden. Die Gefahr ist die Hitze.',nacht:'Es dauert unberechenbar lang. Das gehört ins Spital: 144 anrufen.'};
-const uh={d:'',v:-1,t:0};let blick=null,uf='';
+// uh: was gerade gewählt ist. ul: die letzte fertige Uhr, damit man sie nach einem Ausflug nicht neu stellen muss
+const U0={d:'',v:-1,t:0},uh={...U0};let blick=null,uf='',ul=null;
 const RO={Nase:'über die Nase',Schlucken:'geschluckt',Rauchen:'geraucht',Essen:'gegessen',Einatmen:'eingeatmet'};
 const UI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2.500"/></svg>';
 const uZ=()=>UZ[uh.d][uh.v],uJ=()=>(Date.now()-uh.t)/6e4;
@@ -1156,17 +1165,18 @@ const bergBild=z=>{const f=uH(z),T=uT(z),kurz=z[5]<=100,L=[...Array(113).keys()]
 const uSt=z=>z[5]>240?30:z[5]>100?15:5,uR=(ms,s)=>Math.ceil(ms/6e4/s-.01)*s*6e4,mi=m=>m<=0?0:m<=10?Math.ceil(m):Math.ceil(m/5)*5;
 const uDa=m=>m>=120?'zwei Stunden':m>=90?'eineinhalb Stunden':m>=60?'einer Stunde':m>=45?'einer Dreiviertelstunde':m>=30?'einer halben Stunde':'';
 const zeitChips=z=>(z[5]<=30?[0,2,5,10,15,20,30,60]:z[5]<=250?[0,15,30,45,60,90,120,180,240]:z[5]<=900?[0,30,60,120,180,240,300,360,480,720,1440]:[0,60,120,240,360,480,720,1080,1440,2160]).map(m=>`<button class="chip" data-ut="${m}">${!m?'gerade eben':m<60?`vor ${m} Min.`:m===90?'vor 1½ Std.':m<1440?`vor ${m/60} Std.`:m===1440?'vor 1 Tag':'vor 1½ Tagen'}</button>`).join('');
-const gewaehlt=()=>{const a=[['d',KU[uh.d]]];if(UZ[uh.d]&&UZ[uh.d].length>1&&uh.v>=0)a.push(['v',W[uh.d].v[uh.v][0]]);if(uh.t)a.push(['t',(wt(uh.t)?wt(uh.t)+' ':'')+uz(uh.t,1)]);
+const uS=t=>(wt(t)?wt(t)+' ':'')+uz(t,1),gewaehlt=()=>{const a=[['d',KU[uh.d]]];if(UZ[uh.d]&&UZ[uh.d].length>1&&uh.v>=0)a.push(['v',W[uh.d].v[uh.v][0]]);if(uh.t)a.push(['t',uS(uh.t)]);
  return`<div class="ugw"><span>Zum Ändern antippen</span>${a.map(([k,n])=>`<button class="chip" data-ua="${k}" aria-label="${n}, ändern">${n}</button>`).join('')}</div>`};
-const uFrage=(h,p,x)=>{Fig.set('frag','ruhig',CAM.oben);info.innerHTML=`<h2 tabindex="-1">${h}</h2>${uh.d?gewaehlt():''}${p}${x}`};
+const weiter=()=>!ul||uh.d&&uh.d!==ul.d||uP(UZ[ul.d][ul.v],(Date.now()-ul.t)/6e4)>6?'':`<button class="bt uhb uwe" data-ul="1">${UI}Uhr läuft noch: ${KU[ul.d]} seit ${uS(ul.t)}</button>`;
+const uFrage=(h,p,x)=>{Fig.set('frag','ruhig',CAM.oben);info.innerHTML=`<h2 tabindex="-1">${h}</h2>${uh.d?gewaehlt():''}${p}${x}${weiter()}`};
 const dChips=k=>`<div class="chips">${k.split(' ').map(i=>`<button class="chip" data-ud="${i}">${KU[i]}</button>`).join('')}</div>`;
-const uhr=()=>{clearInterval(uhrZ);blick=null;uf='';Fig.weg();Fig.nah(true);const {d}=uh,z=UZ[d];
+const uhr=()=>{clearInterval(uhrZ);blick=null;uf='';Object.assign(uh,U0,st.w);Fig.weg();Fig.nah(true);const {d}=uh,z=UZ[d];
  if(!d)return uFrage('Wann ist es vorbei?','<p class="warum" style="margin:6px 0 16px">Was hast du genommen?</p>',dChips(GR[0][1])+`<div class="neb" style="margin-top:14px"><details><summary>Was anderes</summary>${dChips(GR.slice(1).map(g=>g[1]).join(' '))}</details></div>`);
  if(!z)return uhrNein();
  if(z.length<2)uh.v=0;
  if(uh.v<0)return uFrage('Wie genommen?','',`<div class="chips gro">${W[d].v.map((v,i)=>`<button class="chip" data-uv="${i}">${v[0]}</button>`).join('')}</div>`);
  if(!uh.t)return uFrage('Wann zuletzt?','<p style="margin-bottom:14px">Nachgelegt? Dann zählt das letzte Mal. Unsicher? Nimm die spätere Zeit.</p>',`<div class="chips">${zeitChips(z[uh.v])}</div><form class="uge" id="uge"><label for="ugz">Oder genau um</label><input type="time" id="ugz" value="${uz(Date.now(),1).padStart(5,'0')}" required><button class="bt">Los</button></form>`);
- uhrBerg()};
+ ul={...uh};uhrBerg()};
 const SOSK=t=>`<div class="hol sos"><h4>Nicht auf die Uhr warten</h4><p>${t}</p><a class="bt" href="tel:144">144 anrufen</a><button class="bt zw" data-nf="start">Schritt für Schritt</button></div>`;
 const uhrNein=()=>{const d=uh.d,dep=G.dep.includes(d);Fig.set(WI[d][1],WI[d][0],CAM.oben);
  info.innerHTML=`<h2 tabindex="-1">Da hilft keine Uhr</h2>${gewaehlt()}<p class="warum">${ruf(UN[d])}</p>
@@ -1190,7 +1200,7 @@ const uTick=()=>{const z=uZ(),j=uJ(),t=blick===null?j:blick,T=uT(z),f=uP(z,t),ku
  $t('ugh',blick===null?UT[f][0]:kurz?`Nach ${Math.round(t)} Minuten ${UT[f][1]}`:`${wt(wann)?`Am ${wt(wann)} um ${uz(wann)}`:geg(wann,1)} ${UT[f][1]}`);
  $('ugi').hidden=blick!==null||j>=z[5];$('ugj').hidden=blick===null;for(const i of['ugb','ugc'])$(i).hidden=blick!==null;
  const n=uP(z,j);
- $t('uga',n<5?(kurz?`Vorbei ist es meistens in ${m(4)} bis ${m(5)} Minuten.`:`Vorbei ist es meistens ${zwi(A(4),A(5))}.`):n===5?(kurz?`In höchstens ${m(5)} Minuten ist es meistens vorbei.`:`Spätestens ${geg(A(5))} ist es meistens vorbei.`):n===6?'Der Rausch ist meistens vorbei, dein Körper braucht noch.':'Der Rausch und das Danach sind meistens durch.');
+ $t('uga',KU[uh.d]+': '+(n<5?(kurz?`meistens vorbei in ${m(4)} bis ${m(5)} Minuten.`:`meistens vorbei ${zwi(A(4),A(5))}.`):n===5?(kurz?`in höchstens ${m(5)} Minuten meistens vorbei.`:`spätestens ${geg(A(5))} meistens vorbei.`):n===6?'Der Rausch ist meistens vorbei, dein Körper braucht noch.':'Der Rausch und das Danach sind meistens durch.'));
  const nn='Nicht nachlegen, sonst geht der Berg von vorn los.',d=uh.d;
  $t('ugb',ruf([`Noch nichts gespürt? Nicht nachlegen.${uDa(z[1])?` Es kann bis zu ${uDa(z[1])} dauern, bis was kommt.`:''}${d==='mdma'?' Kommt gar nichts, könnte es PMMA sein.':''}`,
   `Am stärksten ist es meistens ${kurz?'in ein paar Minuten':zwi(A(2),A(3))}. Such dir einen guten Platz und wen, der bei dir bleibt.`,
@@ -1209,11 +1219,13 @@ const uPunkt=e=>{const r=$('ubg').querySelector('svg').getBoundingClientRect(),z
 info.addEventListener('pointermove',e=>{if(!uZieh||uZieh.id!==e.pointerId||!$('ubg'))return;if(Math.abs(e.clientX-uZieh.x)>6)uZieh.an=true;if(uZieh.an)uPunkt(e)});
 info.addEventListener('pointerup',e=>{if(uZieh&&$('ubg')&&!uZieh.an)uPunkt(e);uZieh=null});info.addEventListener('pointercancel',()=>{if(uZieh&&$('ubg')){blick=uZieh.alt;uTick()}uZieh=null});
 info.addEventListener('input',e=>{if(e.target.id==='ugr')uSchau(+e.target.value)});
-const uNeu=()=>{uhr();scrollTo({top:0,behavior:'instant'});info.querySelector('h2').focus({preventScroll:true})};
-const zuU=d=>{if(d&&d!==uh.d)Object.assign(uh,{d,v:-1,t:0});const von=!$('koerper').hidden&&(st.r||st.d&&!st.p)?st:undefined;zu({p:'',e:null,d:'',r:0,u:1,von})};
-info.addEventListener('click',e=>{const t=e.target.closest('[data-ud],[data-uv],[data-ut],[data-ua],#ugj');if(!t)return;const s=t.dataset;
- if(s.ud)Object.assign(uh,{d:s.ud,v:-1,t:0});else if(s.uv)uh.v=+s.uv;else if(s.ut)uh.t=Date.now()-s.ut*6e4;else if(s.ua)Object.assign(uh,s.ua==='d'?{d:'',v:-1,t:0}:s.ua==='v'?{v:-1}:{t:0});else{blick=null;uTick();$('ugh').focus({preventScroll:true});return}uNeu()});
-info.addEventListener('submit',e=>{e.preventDefault();const [h,m]=$('ugz').value.split(':').map(Number);if(isNaN(m))return;const t=new Date();t.setHours(h,m,0,0);if(t-Date.now()>6e4)t.setDate(t.getDate()-1);uh.t=Math.min(+t,Date.now());uNeu()});
+// Von außen beginnt die Uhr jedes Mal bei der Auswahl. Jede Antwort ist ein eigener Schritt, so führt Zurück zur Frage davor und nicht gleich ganz hinaus
+const zuU=d=>zu({p:'',e:null,d:'',r:0,u:1,von:!$('koerper').hidden&&(st.r||st.d&&!st.p)?st:undefined,w:{...U0,d:d||''}}),uGeh=w=>zu({...st,w:{...uh,...w}});
+// Zurück zur Auswahl. Nur wer von der Seite dieser Droge kam, geht oben links wieder dorthin
+const uWahl=()=>nach(w=>w&&w.u&&!(w.w&&w.w.d),()=>uGeh(U0),1),uAus=()=>!!(st.u&&st.w&&st.w.d)&&!(st.von&&st.von.d===st.w.d);
+info.addEventListener('click',e=>{const t=e.target.closest('[data-ud],[data-uv],[data-ut],[data-ua],[data-ul],#ugj');if(!t)return;const s=t.dataset;
+ if(s.ud)uGeh({...U0,d:s.ud});else if(s.uv)uGeh({v:+s.uv});else if(s.ut)uGeh({t:Date.now()-s.ut*6e4});else if(s.ul)uGeh(ul);else if(s.ua==='d')uWahl();else if(s.ua)uGeh(s.ua==='v'?{v:-1}:{t:0});else{blick=null;uTick();$('ugh').focus({preventScroll:true})}});
+info.addEventListener('submit',e=>{e.preventDefault();const [h,m]=$('ugz').value.split(':').map(Number);if(isNaN(m))return;const t=new Date();t.setHours(h,m,0,0);if(t-Date.now()>6e4)t.setDate(t.getDate()-1);uGeh({t:Math.min(+t,Date.now())})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.u&&uh.t&&$('umm')){blick=null;uTick()}});
 // ---- Frau, Mann, Divers. Bei Frau und Mann zeigt das Zeichen, was bei ihnen oft anders ist. Divers ist die Figur ohne Anzeichen, dort steht alles
 const BEI={f:'Bei Frauen oft anders',m:'Bei Männern oft anders'},anders=()=>', '+BEI[kp].replace('B','b');
@@ -1370,7 +1382,8 @@ Q('[data-bis]').forEach(e=>{if(HEUTE>=e.dataset.bis)e.remove()});
 const liste=h=>`<ol>${h.map(x=>`<li><span>${x.replace('144 anrufen','<a href="tel:144">144 anrufen</a>')}</span></li>`).join('')}</ol>`;
 const notf=()=>{const s=NF[nf];Fig.weg();Fig.nah(true);Fig.set(s.f[0],s.f[1],CAM[s.f[2]]);
  $('nk').innerHTML=`<h3 tabindex="-1">${s.t}</h3>${s.h?`<div class="tun" style="margin-top:6px">${liste(s.h)}</div>`:''}${s.x?`<p class="xx">${s.x}</p>`:''}<div class="nopt">${s.o.map(([t,z,r])=>`<button class="bt${r?' rot':''}" data-ns="${z}">${t}</button>`).join('')}${nf!=='start'?'<button class="bt zw" data-ns="start">Von vorn</button>':''}</div>`};
-$('nk').addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(b){nf=b.dataset.ns;notf();$('ndu').scrollIntoView({block:'start',behavior:'instant'});$('nk').querySelector('h3').focus({preventScroll:true})}});
+// Auch hier ist jede Antwort ein eigener Schritt: Zurück geht zur Frage davor, und von außen beginnt es immer bei der ersten
+$('nk').addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!b||rueck)return;nin=true;const n=b.dataset.ns;n==='start'?nach((w,h)=>h==='notfall',()=>geh('notfall')):zu({nf:n})});
 $('steps').innerHTML=Object.values(NF).filter(s=>s.k).map(s=>`<details><summary>${s.k}</summary><div class="tun">${liste(s.h)}</div><p>${s.x}</p></details>`).join('');
 // ---- Suche: läuft nur auf diesem Gerät. Verzeiht Tippfehler
 const N=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();
@@ -1404,7 +1417,7 @@ let hits=[];
 const seek=()=>{const q=N($('frage').value),H=$('hits'),m=$('msg');H.innerHTML='';m.textContent='';hits=[];if(q.length<2)return;
  const add=(n,f,c='')=>{const b=document.createElement('button');b.className='chip '+c;b.textContent=n;b.addEventListener('click',f);H.append(b);hits.push(f)};
  if(reS.test(q)){m.textContent='Du musst da nicht allein durch. Telefonseelsorge 142, unter 18 auch Rat auf Draht 147, beide rund um die Uhr und gratis. Bei akuter Gefahr 144.';H.innerHTML='<a class="chip s" href="tel:142">142 anrufen</a>';add('Alle Nummern',()=>geh('beratung'));return}
- if(reN.test(q)){H.innerHTML='<a class="chip s" href="tel:144">144 anrufen</a>';add('Erste Hilfe, Schritt für Schritt',()=>{nf='start';geh('notfall')},'s');m.textContent='Das kann ein Notfall sein. Im Zweifel jetzt 144 anrufen.'}
+ if(reN.test(q)){H.innerHTML='<a class="chip s" href="tel:144">144 anrufen</a>';add('Erste Hilfe, Schritt für Schritt',()=>geh('notfall'),'s');m.textContent='Das kann ein Notfall sein. Im Zweifel jetzt 144 anrufen.'}
  const ko=KOMBI.find(k=>k[0].split('|').some(n=>` ${q} `.includes(` ${n} `)));
  if(ko){add(`${KU[ko[1]]} mit ${KU[ko[2]]}: Was passiert?`,()=>zuM(ko[1],ko[2]),'d');ko.slice(1).forEach(i=>add(KU[i],()=>zuD(i),'d'));return}
  if(/fliegenpilz|amanita|muscimol/.test(q)){m.textContent='Fliegenpilz ist kein Zauberpilz, sondern giftig. Vergiftungsinformation 01 406 43 43, rund um die Uhr. Bei Krampf oder Bewusstlosigkeit 144.';H.insertAdjacentHTML('beforeend','<a class="chip s" href="tel:+4314064343">01 406 43 43 anrufen</a>');return}
@@ -1431,9 +1444,9 @@ $('frage').addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[0]){e.prevent
 // ---- Kommt ein Update, während die Seite offen ist, lädt sie neu. Dann geht es in der Ersten Hilfe oder beim Atmen dort weiter, wo man war
 // Weitergereicht wird nur der Ort, nie eine Droge, eine Beschwerde oder eine Uhrzeit
 {const hot=self.claude&&self.claude.hot;let an=false;for(const x of['pointerdown','keydown'])addEventListener(x,()=>{an=true},{capture:true,once:true});
-const wo=()=>({o:VW[hier]&&VW[hier]!=='koerper'?hier:st.r?'ruhe':st.u?'uhr':'',s:VW[hier]==='notfall'?nf:'',y:Math.round(scrollY)});
+const wo=()=>{const o=(WEG[hier.slice(8)]||{}).nf?'notfall':VW[hier]&&VW[hier]!=='koerper'?hier:st.r?'ruhe':st.u?'uhr':'';return{o,s:VW[o]==='notfall'?nf:'',y:Math.round(scrollY)}};
 const fort=d=>{if(an||!d||!d.o)return;const y=+d.y||0;if(d.o==='ruhe'||d.o==='uhr')return zu({p:'',e:null,d:'',r:+(d.o==='ruhe'),u:+(d.o==='uhr')},d.o==='ruhe'?y:0);
- if(!Object.hasOwn(VW,d.o))return;if(Object.hasOwn(NF,d.s))nf=d.s;HOCH[d.o]=y;vor=!y;if(location.hash==='#'+d.o)view();else location.hash=d.o};
+ if(!Object.hasOwn(VW,d.o))return;if(d.o==='notfall'&&d.s!=='start'&&Object.hasOwn(NF,d.s))return zu({nf:d.s},y);HOCH[d.o]=y;vor=!y;if(location.hash==='#'+d.o)view();else location.hash=d.o};
 const dann=d=>document.readyState==='complete'?fort(d):addEventListener('load',()=>setTimeout(fort,0,d));if(hot)try{hot.snapshot(wo);hot.ready?hot.ready(dann):dann(hot.data)}catch{}}
 // ---- Uhr auf der Bühne: wie spät es gerade ist, damit die Zeiten vom Berg einen Anker haben
 const jz=document.getElementById('jetzt');
