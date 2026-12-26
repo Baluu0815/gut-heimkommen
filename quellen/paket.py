@@ -4,13 +4,19 @@
 #
 #   python3 quellen/paket.py
 #
-import os, sys, subprocess, pathlib
+import os, re, sys, subprocess, pathlib
 
 B = pathlib.Path(__file__).resolve().parent      # quellen/
 W = B.parent                                     # Hauptordner
 
 subprocess.run([sys.executable, str(B / 'src' / 'bau.py')], check=True)
 s = (B / 'app' / 'neu.html').read_text(encoding='utf8')
+
+# Wie viele Drogen drin sind, steht im Vorschautext. Gezählt wird in der Liste, damit die Zahl nie veraltet
+GR = re.search(r"const GR=\[(.*?)\];", (B / 'src' / 'daten.js').read_text(encoding='utf8'), re.S)
+N = sum(len(k.split()) for k in re.findall(r"\['[^']*','([^']*)'\]", GR.group(1))) if GR else 0
+if not 20 < N < 100:
+    sys.exit('Die Drogenliste lässt sich nicht mehr zählen. Bitte nachschauen.')
 
 KOPF = (
  '<link rel="manifest" href="manifest.webmanifest">\n'
@@ -21,8 +27,9 @@ KOPF = (
  '<meta name="apple-mobile-web-app-title" content="Heimkommen">\n'
  '<meta property="og:type" content="website">\n'
  '<meta property="og:title" content="Gut heimkommen">\n'
- '<meta property="og:description" content="Was im K\u00f6rper passiert, und was hilft. '
- 'Anonym, ohne Login. Was du antippst, bleibt bei dir.">\n'
+ # WhatsApp zeigt oft nur zwei Zeilen, darum das Wichtigste zuerst
+ '<meta property="og:description" content="Was Drogen beim Feiern machen und was hilft. '
+ f'{N} Substanzen, Mischkonsum, Tipps. Anonym, ohne Login.">\n'
  '<meta property="og:url" content="https://baluu0815.github.io/gut-heimkommen/">\n'
  # WhatsApp und Co. brauchen beim Bild die volle Adresse
  '<meta property="og:image" content="https://baluu0815.github.io/gut-heimkommen/vorschau.jpg">\n'
