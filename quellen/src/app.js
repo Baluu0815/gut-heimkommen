@@ -113,5 +113,5 @@ info.addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='tab')ret
 // Ein Doppeltipp soll nicht gleich zwei Seiten zurückgehen
 $('zur').addEventListener('click',e=>{if(e.detail>1)return;const v=st.von;uAus()?uWahl():v&&v.h?nach((w,h)=>h===v.h,()=>geh(v.h)):v?nach(w=>w===v,()=>zu(v,v.y)):nach((w,h)=>!w&&(VW[h]||'koerper')==='koerper',()=>geh('koerper'),1)});
 // ---- Drogenliste
-$('reihe').innerHTML=GR[0][1].split(' ').map(i=>`<button class="chip" data-d="${i}" aria-pressed="false">${KU[i]}</button>`).join('')+'<a class="chip" href="#substanzen" style="text-decoration:none;display:flex;align-items:center">Alle Drogen</a>';
+$('reihe').innerHTML=GR[0][1].split(' ').map(i=>`<button class="chip" data-d="${i}" aria-pressed="false">${KU[i]}</button>`).join('')+'<a class="chip" href="#substanzen">Alle Drogen</a>';
 $('subs').innerHTML=GR.map(([g,k])=>`<h3 class="gr">${g}</h3><div class="kacheln">${k.split(' ').map(i=>`<button class="kachel" data-d="${i}"><b>${KU[i]}</b><small>${DA[i]||''}</small><span>${WI[i][2]}</span></button>`).join('')}</div>`).join('');

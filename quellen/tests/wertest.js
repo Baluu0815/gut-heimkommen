@@ -1,7 +1,7 @@
 // Prüft den Umschalter Frau, Mann, Divers in allen Zuständen
 const {F,EN,t}=require('./sprache');
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{
-const h=fs.readFileSync(F,'utf8').replace(/view\(\);messen\(\);\s*\}<\/script>/,'view();messen();window.__t={GN,GH,GS,GD,T,alle,bei,wer,zuS,zuD,S,Fig,get kp(){return kp},get st(){return st},get reit(){return reit}}}</script>');const nur=process.argv[2]?[process.argv.slice(2).map(Number)]:[[390,844],[320,568],[1280,800]],D='app/wer'+(EN?'-en':'')+(process.argv[2]||'')+'.html',LOS=t('Was ist grad los?'),OFT=[t('Bei Frauen oft anders'),t('Bei Männern oft anders')].map(x=>x+'|'+LOS);
+const h=fs.readFileSync(F,'utf8').replace(/(view\(\);messen\(\);[^\n]*)\n\}<\/script>/,'$1window.__t={GN,GH,GS,GD,T,alle,bei,wer,zuS,zuD,S,Fig,get kp(){return kp},get st(){return st},get reit(){return reit}}}</script>');const nur=process.argv[2]?[process.argv.slice(2).map(Number)]:[[390,844],[320,568],[1280,800]],D='app/wer'+(EN?'-en':'')+(process.argv[2]||'')+'.html',LOS=t('Was ist grad los?'),OFT=[t('Bei Frauen oft anders'),t('Bei Männern oft anders')].map(x=>x+'|'+LOS);
 // Sucht nach etwas, das bei dieser Figur versteckt ist
 const SUCH=(EN?[['m','missed period'],['f','erection won t go down'],['f','binder'],['m','birth control pill']]:[['m','regel bleibt aus'],['f','dauererektion'],['f','binder'],['m','antibabypille']]).map((x,i)=>[...x,t(['Regel bleibt aus','Erektion geht nicht weg','Überhitzt','Speiben, kotzen'][i])]);fs.writeFileSync(D,h);
 let fehl=[],n=0;const ok=(b,t)=>{n++;if(!b)fehl.push(t)};

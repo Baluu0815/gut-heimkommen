@@ -74,8 +74,9 @@ const zeichne=(p,t)=>{const J=i=>p.j?nz(t,i)*p.j:0,H=i=>p.hj?nz(t,i+9)*p.hj:0,lu
   o.foot.setAttribute('transform',`translate(${r(fx)} ${r(fy)}) rotate(${r(w)})`)};
  bein(lL,[188,382],[p.fx+J(4),p.fy],p.kl,p.fa);bein(lR,[240,382],[p.gx+J(5),p.gy],p.kr,p.ga);
  const arm=(o,sx,sy,hx,hy,k,w)=>{const [ex,ey]=gelenk(sx,sy,hx,hy,68,70,k),L=achse(sx,sy,ex,ey,hx,hy,13,PR.a,K.ar);
-  o.bd.setAttribute('d',umriss(L,0,0));o.s1.setAttribute('d',licht(L,WEICH,.40,-1));o.s2.setAttribute('d',licht(L,WEICH,.2,-1));o.gz.setAttribute('d',licht(L,WEICH,.1,1,.8));
-  if(K===KM.a){const e=stk(L,0,.31,.2,4.200);o.aer.setAttribute('d',umriss(e,0,3));o.aers.setAttribute('d',licht(e,FEST,.32,-1));o.aerh.setAttribute('d',umriss(stk(L,.284,.31,3.900,4.200),3,3))}
+  // Unterm Ärmel fängt die Haut erst ein Stück weiter unten an, sonst blitzt sie an der Schulter durch
+  o.bd.setAttribute('d',umriss(K===KM.a?L.slice(2):L,0,0));o.s1.setAttribute('d',licht(L,WEICH,.40,-1));o.s2.setAttribute('d',licht(L,WEICH,.2,-1));o.gz.setAttribute('d',licht(L,WEICH,.1,1,.8));
+  if(K===KM.a){const e=stk(L,0,.31,1,5);o.aer.setAttribute('d',umriss(e,0,3));o.aers.setAttribute('d',licht(e,FEST,.32,-1));o.aerh.setAttribute('d',umriss(stk(L,.284,.31,4.700,5),3,3))}
   if(extra.has('ves'))o.ve.setAttribute('d',`M${r(sx)},${r(sy)}L${r(ex)},${r(ey)}L${r(hx)},${r(hy)}`);
   if(o.band){o.band.setAttribute('d',umriss(stk(L,.885,.955,1.500,1.700),1.800,1.800));o.bandl.setAttribute('d',umriss(stk(L,.914,.926,1.600,1.700),1.800,1.800))}
   o.hand.setAttribute('transform',`translate(${r(hx)} ${r(hy)}) rotate(${r(Math.atan2(hy-ey,hx-ex)*180/Math.PI-90+w)}) scale(${K.h})`)};

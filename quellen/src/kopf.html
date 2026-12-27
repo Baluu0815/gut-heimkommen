@@ -14,7 +14,7 @@
 h1,h2,h3,h4{font-family:var(--eng);font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(27px,8.4vw,54px)}h2{font-size:clamp(31px,7vw,44px)}h3{font-size:25px}h4{font-size:19px}
 p,ul,ol{margin:0;max-width:62ch}ul,ol{padding-left:1.2em}li+li{margin-top:6px}a{color:inherit}
-button,input,select{font:inherit;color:inherit}button,summary{cursor:pointer}
+button,input,select{font:inherit;color:inherit;margin:0}button,summary{cursor:pointer}
 :focus-visible{outline:3px solid light-dark(#a03a10,#ff8a5c);outline-offset:2px}
 section>.in{max-width:1180px;margin-inline:auto;padding:clamp(24px,5vw,54px) max(4vw,16px)}
 .in>h2+p{margin:10px 0 22px}
@@ -28,7 +28,7 @@ section>.in{max-width:1180px;margin-inline:auto;padding:clamp(24px,5vw,54px) max
 .kart{margin:16px 0;display:grid;gap:12px}
 .anon{margin:10px 0 12px;font-size:15px;opacity:.9}
 .spr{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.spr .chip{text-decoration:none}
+a.chip{display:inline-flex;align-items:center}
 .vor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
 .vor li{background:var(--card);border-radius:14px;padding:12px 16px}
 #atk{display:block;width:100%;height:auto}
@@ -49,14 +49,19 @@ html{scroll-padding:0 0 76px}@media(min-width:900px){html{scroll-padding:64px 0 
 /* ---- Startseite mit Figur */
 .duo{max-width:1240px;margin-inline:auto}
 #kopfz{padding:18px 16px 12px}#spr{float:right;min-width:44px;min-height:44px;margin:-6px 0 0 6px;border:1.500px solid light-dark(#22103d59,#efe7ff59);border-radius:23px;display:flex;align-items:center;justify-content:center;font:800 16.500px/1 var(--eng);text-decoration:none}#sprh{margin-top:-4px;font-weight:700;opacity:1}#kopfz .lead{margin:6px 0 12px;font-size:18px;line-height:1.35}
-.ask input{width:100%;font-size:17px;padding:12px 16px;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:var(--card)}
+.ask input{-webkit-appearance:none;appearance:none;width:100%;font-size:17px;padding:12px 16px;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:var(--card)}
 #hits{display:flex;flex-wrap:wrap;gap:8px}#hits:not(:empty){margin-top:10px}#msg{font-weight:600}#msg:not(:empty){margin-top:10px}
 .reihe{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 4px;scrollbar-width:none}.reihe .chip{flex:none;background:var(--card);border-color:transparent;font:800 18px/1.1 var(--eng);padding:8px 15px}.reihe .chip[aria-pressed=true]{background:var(--ink)}
-.buehne{position:relative;background:radial-gradient(70% 48% at 50% 42%,light-dark(#e2d6ff,#4b3389),#0000) var(--buehne);height:min(150vw,max(76svh,540px));overflow:hidden;color:var(--ink)}
+.buehne{position:relative;background:radial-gradient(70% 48% at 50% 42%,light-dark(#e2d6ff,#4b3389),light-dark(#e2d6ff00,#4b338900)) var(--buehne);height:min(150vw,max(76svh,540px));overflow:hidden;color:var(--ink)}
 #zur{position:absolute;left:10px;top:10px;z-index:3;border:0;border-radius:23px;background:var(--card);padding:8px 16px 8px 12px;min-height:44px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
 #zur svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ganz{position:absolute;inset:auto 0 8px;display:flex;justify-content:center;gap:6px;padding:0 8px}.ganz .chip{background:var(--card);border-color:transparent;padding:8px 13px;white-space:nowrap}@media(max-width:389px){.ganz .chip{padding-inline:9px}}@media(max-width:350px){.ganz{gap:4px;padding:0 4px}.ganz .chip{font-size:13.500px;padding-inline:7px}.ganz .chip .zg{width:15px;height:15px;margin-left:3px}#wer p{display:none}}
 #figp,#nfig{height:100%}
+/* Bis das Programm da ist, fehlen der Figur Arme und Beine. Darum zeigt sie sich erst, wenn es läuft, und nichts springt danach */
+.laedt,.nix{position:absolute;left:24px;right:24px;top:38%;margin:0;text-align:center;font:700 18px/1.4 var(--eng)}.laedt{animation:spaet .4s 1.2s both}@keyframes spaet{from{opacity:0}}
+.nix,.bereit .laedt,.ohne .laedt{display:none}body:not(.bereit) #fig,body:not(.bereit) #wer,body:not(.bereit) #jetzt{visibility:hidden}.reihe:empty{min-height:50px}
+/* Kommt es gar nicht, etwa auf einem sehr alten Handy, bleibt stehen, was man auch so lesen kann */
+.ohne .buehne{height:auto;min-height:0;padding:22px 20px;position:static}.ohne .nix{display:block;position:static}.ohne #kopfz .lead,.ohne .ask,.ohne .reihe,.ohne .buehne>:not(.nix),.ohne #substanzen,.ohne #mischen,.ohne #supplements,.ohne #nfig,.ohne #weiter,.ohne nav a[href="#substanzen"],.ohne nav a[href="#mischen"],.ohne nav a[href="#supplements"]{display:none}
 /* Frau, Mann, Divers */
 .zg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}p .zg{width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 -.1em}.chip .zg{width:18px;height:18px;margin-left:5px;vertical-align:-3px}
 #wer{position:absolute;left:10px;top:70px;z-index:3;display:grid;grid-template-columns:44px 44px;gap:6px}#wer button{border:1.500px solid light-dark(#fff0,#efe7ff59);border-radius:23px;background:var(--card);min-width:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;gap:4px;font:800 16.500px/1 var(--eng)}#wer [data-fig=a]{grid-column:1/3}:lang(en) #wer [data-fig=a]{font-size:14px}@media(max-width:899px){:lang(en) #wer [data-fig=a] span{width:min-content;text-align:left}}#wer [data-fig=a] .zg{width:22px}#wer [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#wer p{grid-column:1/3;font:700 14px/1.2 var(--eng);text-align:center}
@@ -113,7 +118,7 @@ dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0}
 .kachel{border:0;background:var(--card);border-radius:16px;padding:13px 16px;text-align:left;min-height:78px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-content:center}.kachel b{font:800 23px/1.1 var(--eng);overflow-wrap:anywhere}a[href^="tel:"]{white-space:nowrap}.rufe{white-space:normal!important}.kachel small{font-size:14px;text-align:right;align-self:center}.kachel span{grid-column:1/3;font-size:15px;line-height:1.35}
 /* ---- Mischen */
 .mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.mix label{font-weight:700}
-.mix select{display:block;width:100%;margin-top:6px;padding:13px;border-radius:12px;border:2px solid #efe7ff;background:#2d1d4c;color:#efe7ff;font-size:17px;min-height:52px}
+.mix select{display:block;width:100%;margin-top:6px;padding:13px;border-radius:12px;border:2px solid #efe7ff;-webkit-appearance:none;appearance:none;padding-right:44px;background:#2d1d4c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%23efe7ff' stroke-width='2.500'%3E%3Cpath d='M1.500 1.500L7 7l5.500-5.500'/%3E%3C/svg%3E") no-repeat right 18px center/13px 9px;color:#efe7ff;font-size:17px;min-height:52px}
 #res{border-radius:18px;padding:20px;background:#efe7ff;color:#22103d}#res h3{font-size:32px;margin-bottom:6px}#res.l2{background:var(--sos);color:#fff}#res.l1{background:#ffd84d}
 #part h3{margin:26px 0 10px}#part .chip{border-color:#efe7ff66}#part .l2 .chip{background:var(--sos);border-color:var(--sos)}#part .l1 .chip{background:#ffd84d;color:#22103d;border-color:#ffd84d}
 #mischen .n{margin-top:22px;font-size:15.500px}
@@ -125,7 +130,7 @@ dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0}
 .tel{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;max-width:none;margin-top:18px}.tel li{margin:0;background:var(--card);border-radius:16px;padding:14px 18px}.tel a{font:800 27px/1.1 var(--eng);text-decoration:none;display:inline-flex;align-items:center;min-height:46px;min-width:46px}.tel b{display:block}.tel span{font-size:15px;display:block}
 /* ---- Notfall */
 .rufe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--sos);color:#fff;border-radius:18px;padding:14px 20px;text-decoration:none;margin-top:14px}.rufe b{font:800 44px/1 var(--eng)}
-.ndu{display:grid;gap:0;margin-top:18px;border-radius:22px;overflow:hidden;background:var(--card)}#nfig{height:34svh;min-height:210px;background:radial-gradient(60% 60% at 50% 50%,light-dark(#e2d6ff,#4b3389),#0000) var(--buehne)}#nk{padding:20px 20px 24px}#nk h3{font-size:32px;margin-bottom:8px}#nk ol,#nk p{margin-top:8px;font-size:18px}#nk .xx{font-weight:600}
+.ndu{display:grid;gap:0;margin-top:18px;border-radius:22px;overflow:hidden;background:var(--card)}#nfig{height:34svh;min-height:210px;background:radial-gradient(60% 60% at 50% 50%,light-dark(#e2d6ff,#4b3389),light-dark(#e2d6ff00,#4b338900)) var(--buehne)}#nk{padding:20px 20px 24px}#nk h3{font-size:32px;margin-bottom:8px}#nk ol,#nk p{margin-top:8px;font-size:18px}#nk .xx{font-weight:600}
 .nopt{display:grid;gap:9px;margin-top:18px}.nopt .bt{width:100%;font-size:18px}.steps .tun{margin:0 0 6px}.steps ol{padding-bottom:4px}.nopt .bt.zw{background:none;color:var(--ink);border:2px solid var(--line)}
 @media(min-width:760px){.ndu{grid-template-columns:1fr 1fr}#nfig{height:auto;min-height:420px}}
 /* Am kleinen Handy müssen Frage und Antwort ohne Wischen zu sehen sein */
@@ -175,4 +180,4 @@ body:has(#notfall:not([hidden])) #weiter,body.ruhe:has(#koerper:not([hidden])) #
 .ugw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 18px}.ugw span{font-size:15px;font-weight:600;width:100%}.ugw .chip{background:var(--card);border-color:transparent}
 .uge{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;font-weight:600}.uge input{font-size:18px;padding:9px 12px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--card)}.gro .chip{font-size:18px;min-height:52px;padding:12px 20px}
 /*FIG*/
-</style></head><body>
+</style><noscript><style>.laedt{display:none}.nix{display:block}</style></noscript></head><body>

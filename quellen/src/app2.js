@@ -94,8 +94,8 @@ const fort=d=>{if(an||!d||!d.o)return;const y=+d.y||0;if(d.o==='ruhe'||d.o==='uh
 const dann=d=>document.readyState==='complete'?fort(d):addEventListener('load',()=>setTimeout(fort,0,d));if(hot)try{hot.snapshot(wo);hot.ready?hot.ready(dann):dann(hot.data)}catch{}}
 // ---- Uhr auf der Bühne: wie spät es gerade ist, damit die Zeiten vom Berg einen Anker haben
 const jz=document.getElementById('jetzt');
-function uhrAn(){if(!jz)return;const d=new Date();
-jz.textContent=['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+const uhrAn=()=>{if(!jz)return;const d=new Date();
+jz.textContent=['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
 uhrAn();setInterval(uhrAn,10000);addEventListener('visibilitychange',()=>{if(!document.hidden)uhrAn()});
 
 // ---- Weiterschicken: immer derselbe Text und die Startadresse. Nie, wo man gerade ist oder was man angetippt hat
@@ -128,5 +128,5 @@ addEventListener('hashchange',()=>{tm.textContent='';tt.hidden=true});
 $('sprh').hidden=/^de/i.test(navigator.language)===(document.documentElement.lang==='de');
 Q('[data-spr]').forEach(a=>a.addEventListener('click',()=>{const h=(WEG[hier.slice(8)]||{}).nf?'notfall':Object.hasOwn(VW,hier)?hier:'koerper';a.hash=h==='koerper'?'':h}));
 
-// ---- Los
-view();messen();
+// ---- Los. Erst jetzt darf man die Figur sehen, siehe .bereit im Seitenkopf
+view();messen();body.classList.add('bereit');

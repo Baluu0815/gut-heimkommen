@@ -76,6 +76,12 @@ Divers
 alles drin
 → shows all
 
+Die Figur lädt noch …
+→ The figure is still loading …
+
+Auf diesem Gerät läuft die Figur leider nicht. Wisch nach unten: Dort stehen Tipps, Telefonnummern und was im Notfall zu tun ist.
+→ Sorry, the figure won’t run on this device. Scroll down for tips, phone numbers and what to do in an emergency.
+
 <1>Einatmen</1><2>Ausatmen</2>
 → <1>Breathe in</1><2>Breathe out</2>
 
@@ -315,6 +321,15 @@ Jemandem geht es schlecht
 
 <1>144</1><2>Rettung anrufen, Handy auf Lautsprecher. <br>Im Zweifel immer. Das ist nie peinlich.</2>
 → <1>144</1><2>Call an ambulance, phone on speaker. <br>If in doubt, always call. It’s never embarrassing.</2>
+
+Reagiert die Person nicht?
+→ Not responding?
+
+<1>Atmet sie nicht normal:</1> mitten auf den Brustkorb drücken, 5 bis 6 Zentimeter tief, 100 bis 120 Mal pro Minute, bis die Rettung übernimmt.
+→ <1>Not breathing normally:</1> push on the middle of the chest, 5 to 6 centimetres deep, 100 to 120 times per minute, until the ambulance crew takes over.
+
+<1>Atmet sie ganz normal:</1> stabile Seitenlage, dableiben, Atmung dauernd prüfen.
+→ <1>Breathing completely normally:</1> recovery position, stay with them, keep checking their breathing.
 
 Das sagst du der Rettung
 → What to tell the ambulance service

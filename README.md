@@ -68,6 +68,21 @@ Das baut aus den Teilen beide Fassungen und schreibt sie als `index.html` und
 Vorschaubild. Nur `quellen/src/bau.py` allein baut die nackten Seiten nach
 `quellen/app/neu.html` und `quellen/app/en.html`.
 
+### Ältere Handys und schwacher Empfang
+
+Geprüft ist die Seite mit der Safari-Technik von 2022 (wie iOS 15.4), 2023
+(wie iOS 16.4) und heute, mit Chrome von Anfang 2023 und heute und mit Firefox.
+Auf echten iPhones hat sie noch niemand durchgeprüft. Damit es so bleibt:
+
+- Farben im Aussehen ruhig mit `light-dark()` schreiben. `altgeraete.py` macht
+  beim Bauen eine Fassung daraus, die auch ältere iPhones verstehen.
+- Im Programm keine `function name() {}` verwenden, sondern
+  `const name = () => {}`. Sonst bleibt auf älteren iPhones die halbe Seite
+  stehen. Der Bau bricht ab, wenn so etwas vorkommt.
+- Solange das Programm noch lädt, ist die Figur unsichtbar, weil ihr Arme und
+  Beine fehlen. Läuft es auf einem sehr alten Handy gar nicht, bleiben Tipps,
+  Telefonnummern und Erste Hilfe lesbar. Das prüft `tests/laden.js`.
+
 ### Zwei Sprachen
 
 Geschrieben wird auf Deutsch. Die englische Seite entsteht beim Bauen aus
@@ -136,4 +151,5 @@ Zuletzt eingearbeitet: **KW 51, 2026** (erschienen am 18. Dezember 2026)
 | `karte.js`, `karte.svg` | die Österreichkarte |
 | `en.txt`, `en-code.txt` | die englischen Texte |
 | `sprache.py` | setzt sie beim Bauen ein |
+| `altgeraete.py` | macht die Farben für ältere iPhones verständlich |
 | `bau.py` | setzt daraus beide Fassungen zusammen |

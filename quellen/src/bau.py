@@ -2,6 +2,7 @@
 import os, sys
 sys.dont_write_bytecode = True
 from sprache import Woerterbuch
+from altgeraete import fuer_alle, pruefe
 b = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 
 KOPF = """{
@@ -20,7 +21,9 @@ def seite(D=None):
         return D.seite(n, s) if D and not n.endswith('.css') else s
     h = R('kopf.html').replace('/*FIG*/', R('fig.css')) + R('rumpf.html').replace('<!--SVG-->', R('fig.svg')).replace('<!--KARTE-->', R('karte.svg'))
     js = KOPF + R('_alt.js') + R('daten.js') + R('daten2.js') + 'Object.assign(W,W2);\n' + R('rig.js') + MIX + ''.join(R(n) for n in ('_mix.txt', 'app.js', 'uhr.js', 'wer.js', 'misch.js', 'karte.js', 'app2.js')) + '}'
-    return h + '<script>' + js + '</script></body></html>\n'
+    pruefe(js)
+    # Das zweite Stück merkt, wenn das erste auf einem sehr alten Handy nicht gelaufen ist
+    return fuer_alle(h) + '<script>' + js + '</script><script>document.body.classList.contains("bereit")||document.body.classList.add("ohne")</script></body></html>\n'
 
 os.makedirs(b + 'app', exist_ok=True)
 D = Woerterbuch(b + 'src')

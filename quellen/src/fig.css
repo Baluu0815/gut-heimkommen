@@ -12,7 +12,7 @@
 /* Gewand */
 .hose,.st{fill:var(--stoff)}.sts{fill:var(--stoffS);opacity:.55}.stm{fill:var(--stoffL)}.hosf{fill:none;stroke:var(--stoffS);stroke-width:2;stroke-linecap:round;opacity:.7}.bund{fill:var(--gelb)}.kord{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
 .so{fill:light-dark(#fff,#f3ecff)}.sos{fill:#2f9c8f}.shoe{fill:light-dark(#3b2270,#5a3fb5)}.zunge0{fill:light-dark(#5a3c9e,#7d62d6)}.fers{fill:#2f9c8f}.kapp,.sole{fill:light-dark(#fff,#f3ecff)}.solst{fill:none;stroke:#ff8a5c;stroke-width:1.8}.lace{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}.band{fill:#2f9c8f}.bandl{fill:var(--gelb)}
-.shi,.aer{fill:var(--shirt)}.aer{stroke:var(--shirt);stroke-width:1.600}.shis,.aers{fill:var(--shirtS);opacity:.62}.rip,.aerh{fill:light-dark(#efe2f7,#dccfff)}.sauz{fill:none;stroke:var(--shirtS);stroke-width:1.6;stroke-dasharray:4 3}
+.shi,.aer{fill:var(--shirt)}.shis,.aers{fill:var(--shirtS);opacity:.62}.rip,.aerh{fill:light-dark(#efe2f7,#dccfff)}.sauz{fill:none;stroke:var(--shirtS);stroke-width:1.6;stroke-dasharray:4 3}
 .top{fill:#2f9c8f}.tops{fill:#1c6f66;opacity:.62}.saum{fill:var(--gelb)}.kf .sauz{stroke:#c79a1a}
 #fig .kf,#fig .km,#fig[data-wer=f] .ka,#fig[data-wer=m] .ka{display:none}#fig[data-wer=f] .kf,#fig[data-wer=m] .km{display:inline}
 /* Haare und Bart */

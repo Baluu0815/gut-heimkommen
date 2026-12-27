@@ -1,8 +1,8 @@
 // Springt die Figur beim Wechsel der Bewegung kurz in die falsche Richtung?
 const{chromium}=require('playwright'),fs=require('fs');(async()=>{
 let h=fs.readFileSync('app/neu.html','utf8');
-const a=/(blend=[^;]*;const u=blend,e=[^;]*;)/;if(!a.test(h))throw Error('Anker weg');
-h=h.replace(a,'$1(window.__e=window.__e||[]).push([+u.toFixed(3),+e.toFixed(3)]);').replace(/view\(\);messen\(\);\s*\}<\/script>/,'view();messen();window.__f=Fig}</script>');
+const a=/(blend=[^;]*;const u=blend,e=[^;]*;)/,z=/(view\(\);messen\(\);[^\n]*)\n\}<\/script>/;if(!a.test(h)||!z.test(h))throw Error('Anker weg');
+h=h.replace(a,'$1(window.__e=window.__e||[]).push([+u.toFixed(3),+e.toFixed(3)]);').replace(z,'$1window.__f=Fig}</script>');
 fs.writeFileSync('app/sprung.html',h);
 const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});
 await p.goto('file://'+process.cwd()+'/app/sprung.html');await p.waitForTimeout(800);
