@@ -1,51 +1,64 @@
 /* ---- Figur: Farben */
 @property --body{syntax:'<color>';inherits:true;initial-value:#ff8a5c}
 @property --shade{syntax:'<color>';inherits:true;initial-value:#e96f43}
-#fig{--body:#ff8a5c;--shade:#e4683c;--org:#8f1d3f;--haar:light-dark(#3b2270,#a78bf5);--stoff:light-dark(#4b2c91,#7c5ad6);--rot:#c4213f;--blau:#4aa3e8;--gelb:#ffd84d;display:block;width:100%;height:100%;overflow:hidden;touch-action:manipulation;transition:--body .8s,--shade .8s}
+#fig{--body:#f8a882;--shade:#dc7950;--licht:color-mix(in srgb,var(--body),#fff 42%);--sh1:color-mix(in srgb,var(--body),var(--shade) 44%);--sh2:color-mix(in srgb,var(--body),var(--shade) 78%);--tief:color-mix(in srgb,var(--shade),#4a0f3a 42%);--lipp:color-mix(in srgb,var(--body),#b3123c 27%);--lin:#7d1738;--org:#8f1d3f;--haar:light-dark(#5e3a24,#7f5135);--haarL:light-dark(#93603d,#b98259);--haarD:light-dark(#3d2315,#5a3621);--stoff:light-dark(#4b2c91,#6d4bcc);--stoffS:light-dark(#2e1766,#432b8f);--stoffL:light-dark(#6d4cc0,#9478ea);--shirt:light-dark(#fff7f0,#efe8ff);--shirtS:light-dark(#d5c3f0,#b9a4e8);--rot:#c4213f;--blau:#4aa3e8;--gelb:#ffd84d;display:block;width:100%;height:100%;overflow:hidden;touch-action:manipulation;transition:--body .8s,--shade .8s}
+#fig[data-wer=f]{--body:#f29b70;--shade:#d06d43;--lipp:color-mix(in srgb,var(--body),#c4123c 66%);--haar:light-dark(#4c2618,#74412b);--haarL:light-dark(#84482f,#ad6d4a);--haarD:light-dark(#2f150d,#502a1b)}#fig[data-wer=m]{--body:#e3916a;--shade:#bd6640;--haar:light-dark(#33221b,#5d4031);--haarL:light-dark(#66493a,#8d6853);--haarD:light-dark(#1e120d,#3d281e)}
 #fig *{transform-box:view-box}
-#fig .bd{fill:var(--body)}#fig .sh{fill:var(--shade);opacity:.5}#fig .shF{fill:var(--shade);opacity:.55}#fig .neck{fill:var(--shade)}
-#fig .line{fill:none;stroke:var(--shade);stroke-width:3;stroke-linecap:round}
-.floor{fill:light-dark(#22103d,#0b0418);opacity:.16}
-.fing{fill:none;stroke:var(--body);stroke-width:8;stroke-linecap:round}.kalt{fill:none;stroke:#7ab8ff;stroke-width:8;stroke-linecap:round;opacity:0;transition:opacity .5s}
-.hose,.st{fill:var(--stoff)}.bund{fill:#ffd84d}.so{fill:light-dark(#fff,#efe7ff)}.shoe{fill:var(--haar)}.sole{fill:#fff}.lace{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round}.band{fill:#2f9c8f}
-.haar{fill:var(--haar);transition:opacity .5s}.bart{fill:var(--haar)}.top{fill:#2f9c8f}.saum{fill:#ffd84d}.leib,.aer{fill:#fff;opacity:.36}.naht{fill:none;stroke:#fff;stroke-width:3;opacity:.5}#fig .kf,#fig .km,#fig[data-wer=f] .ka,#fig[data-wer=m] .ka{display:none}#fig[data-wer=f] .kf,#fig[data-wer=m] .km{display:inline}.kinn{fill:none;stroke:var(--shade);stroke-width:4;stroke-linecap:round;opacity:.0;transition:opacity .4s}
-.wss{fill:#fff;transition:fill .6s}.iris{fill:#2f9c8f}.pup{fill:#1b0d33;transition:transform .9s}.gl{fill:#fff}.lid,.lidU{fill:var(--body);transition:transform .4s}.liL{fill:none;stroke:var(--shade);stroke-width:3;stroke-linecap:round}
+#fig .bd{fill:var(--body)}#fig .sh{fill:var(--sh1)}#fig .s2{fill:var(--sh2)}#fig .gz{fill:var(--licht);opacity:.5}.nsch{fill:var(--tief);opacity:.42}.mk{fill:var(--tief);opacity:.24}
+#fig .line{fill:none;stroke:var(--shade);stroke-width:2.6;stroke-linecap:round}#fig .kl{stroke-width:2.2;opacity:.8}
+.floor{fill:url(#gBod)}.b1{stop-color:light-dark(#2b1457,#080212);stop-opacity:.34}.b2{stop-color:light-dark(#2b1457,#080212);stop-opacity:.17}.b3{stop-color:light-dark(#2b1457,#080212);stop-opacity:0}
+/* Hände */
+.fing{fill:none;stroke:var(--body);stroke-width:7.6;stroke-linecap:round;stroke-linejoin:round}.f4{stroke-width:6.6}.fug,.lin{fill:none;stroke:var(--tief);stroke-width:1.5;stroke-linecap:round;opacity:.5}.lin{stroke-width:1.7;opacity:.34}.kalt{fill:none;stroke:#7ab8ff;stroke-width:7.6;stroke-linecap:round;opacity:0;transition:opacity .5s}
+/* Gewand */
+.hose,.st{fill:var(--stoff)}.sts{fill:var(--stoffS);opacity:.55}.stm{fill:var(--stoffL)}.hosf{fill:none;stroke:var(--stoffS);stroke-width:2;stroke-linecap:round;opacity:.7}.bund{fill:var(--gelb)}.kord{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.so{fill:light-dark(#fff,#f3ecff)}.sos{fill:#2f9c8f}.shoe{fill:light-dark(#3b2270,#5a3fb5)}.zunge0{fill:light-dark(#5a3c9e,#7d62d6)}.fers{fill:#2f9c8f}.kapp,.sole{fill:light-dark(#fff,#f3ecff)}.solst{fill:none;stroke:#ff8a5c;stroke-width:1.8}.lace{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}.band{fill:#2f9c8f}.bandl{fill:var(--gelb)}
+.shi,.aer{fill:var(--shirt)}.aer{stroke:var(--shirt);stroke-width:1.600}.shis,.aers{fill:var(--shirtS);opacity:.62}.rip,.aerh{fill:light-dark(#efe2f7,#dccfff)}.sauz{fill:none;stroke:var(--shirtS);stroke-width:1.6;stroke-dasharray:4 3}
+.top{fill:#2f9c8f}.tops{fill:#1c6f66;opacity:.62}.saum{fill:var(--gelb)}.kf .sauz{stroke:#c79a1a}
+#fig .kf,#fig .km,#fig[data-wer=f] .ka,#fig[data-wer=m] .ka{display:none}#fig[data-wer=f] .kf,#fig[data-wer=m] .km{display:inline}
+/* Haare und Bart */
+.haar{fill:var(--haar);transition:opacity .5s}.hl{fill:var(--haarL);opacity:.7}.hd{fill:var(--haarD);opacity:.7}.sb,.sk,.sl{fill:none;stroke:var(--haar);stroke-width:1.1;stroke-linecap:round}.sk{stroke:var(--haarD);opacity:.8}.sl{stroke:var(--haarL);opacity:.75}.gum{fill:none;stroke:var(--gelb);stroke-width:4.6;stroke-linecap:round}.hsch{fill:var(--tief);opacity:.3}.part{fill:var(--sh2)}
+.sbf{stroke-width:.8;opacity:.75}.sei{fill:var(--haar);opacity:.46}.bart{fill:var(--haar)}
+/* Gesicht */
+.ohl{fill:none;stroke:var(--tief);stroke-width:2;stroke-linecap:round;opacity:.6}.ring circle{fill:none;stroke:var(--gelb);stroke-width:2.2}.blush ellipse{fill:url(#gWang);opacity:.55}
+.kinn{fill:none;stroke:var(--shade);stroke-width:4;stroke-linecap:round;opacity:.0;transition:opacity .4s}
+.wss{fill:#fff;transition:fill .6s}.iris{fill:url(#gIris);stroke:#134f49;stroke-width:1.1}.ibo{fill:none;stroke:#b7f5ea;stroke-width:1.3;stroke-linecap:round;opacity:.7}.pup{fill:#160a2b;transition:transform .9s}.gl{fill:#fff}.g2{opacity:.75}.lsch{fill:#3a1a5c;opacity:.2}.lidk{fill:none;stroke:#3d1238;stroke-width:3}.lid,.lidU{fill:var(--body);transition:transform .16s}.liL{fill:#3d1238;transition:transform .16s}.wimp{fill:#3d1238}.falt{fill:none;stroke:var(--tief);stroke-width:1.500;stroke-linecap:round;opacity:.36}
 .rotL{fill:none;stroke:#d8304a;stroke-width:1.3;stroke-linecap:round;opacity:0;transition:opacity .6s}
-.brow path{fill:none;stroke:var(--haar);stroke-width:5;stroke-linecap:round;transition:transform .4s}.brL{transform-origin:193px 69px}.brR{transform-origin:235px 69px}
-.nas{fill:none;stroke:var(--shade);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.nl{fill:#5a1430;opacity:.55}
-.lip{fill:none;stroke:var(--org);stroke-width:4.500;stroke-linecap:round;transition:stroke .5s,stroke-width .5s}.loch{fill:#3a0a20}.zahn{fill:#fff}.zl{fill:none;stroke:#b9a9cf;stroke-width:1.300}.zunge{fill:#e0607c;transition:fill .5s}.zuli{stroke:#b03a58;stroke-width:2;fill:none;stroke-linecap:round}
-.mZu,.mZa,.mAuf,.mSchief{transition:opacity .25s}.mZa,.mAuf,.mSchief{opacity:0}
-.mass{fill:var(--org);opacity:0;transition:opacity .4s}.wang{fill:#e0352b;opacity:0;transition:opacity .6s}
+.brow path{fill:var(--haar);transition:transform .4s}.brow .brs{fill:none;stroke:var(--haarL);stroke-width:.8;stroke-linecap:round;opacity:.65}.brL{transform-origin:193px 69px}.brR{transform-origin:235px 69px}
+.nsc{fill:var(--shade);opacity:.62}.ngl{fill:none;stroke:var(--licht);stroke-width:2.4;stroke-linecap:round;opacity:.42}.ngp{fill:var(--licht);opacity:.6}.nas{fill:none;stroke:var(--tief);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.72}.nl{fill:#4a1030;opacity:.7}
+.lip{fill:none;stroke:var(--lin);stroke-width:2.8;stroke-linecap:round;transition:stroke .5s}.lipo,.lipu{fill:var(--lipp);transition:fill .5s}.lipu{fill:color-mix(in srgb,var(--lipp),#fff 14%)}.lipg{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;opacity:.4}.loch{fill:#3a0a20;stroke:var(--lipp);stroke-width:3.4;stroke-linejoin:round}.zahn{fill:#fff}.zsch{fill:#3a0a20;opacity:.28}.zl{fill:none;stroke:#b9a9cf;stroke-width:1.2}.zunge{fill:#e0607c;transition:fill .5s}.zuli{stroke:#b03a58;stroke-width:2;fill:none;stroke-linecap:round}
+.mSchief{stroke-width:4}.mZu,.mTr,.mZa,.mAuf,.mSchief{transition:opacity .25s}.mTr,.mZa,.mAuf,.mSchief{opacity:0}
+.mfa{fill:none;stroke:#ff9db0;stroke-width:1.500;stroke-linecap:round;opacity:.55}.mass{fill:var(--org);opacity:0;transition:opacity .4s}.wang{fill:#e0352b;opacity:0;transition:opacity .6s}
+[data-fx~=blass] .blush,[data-fx~=kuhl] .blush,[data-fx~=blau] .blush{opacity:0}.blush{transition:opacity .6s}
 /* Organe */
-.leber,.niere{fill:#7a1636;opacity:0;transition:opacity .5s}.lunge{fill:#ffe0d6;opacity:.4;transition:opacity .5s}.tra{fill:none;stroke:#ffe0d6;stroke-width:6;stroke-linecap:round}.magen{fill:var(--org);opacity:.5;transition:opacity .5s}.darm{fill:none;stroke:var(--org);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.25;transition:opacity .5s}
-.hz{fill:var(--org);transform-origin:232px 250px;animation:puls 1.1s ease-in-out infinite}.glanz{fill:none;stroke:#ff9db0;stroke-width:3;stroke-linecap:round}
+#fig[data-wer=f] .lunge{opacity:.86}.leber,.niere{fill:#7a1636;opacity:0;transition:opacity .5s}.lunge{opacity:.62;transition:opacity .5s}.lu{fill:#ffb0a6;stroke:#c9485f;stroke-width:1.6}.lus,.bro{fill:none;stroke:#c9485f;stroke-width:1.6;stroke-linecap:round}.bro{stroke-width:2.6}.tra{fill:none;stroke:#ffcfc6;stroke-width:7;stroke-linecap:round}.trs{fill:none;stroke:#c9485f;stroke-width:5;stroke-dasharray:1.3 2.700;opacity:.75}.magen{fill:#b5304f;opacity:.62;transition:opacity .5s}.mgl{fill:none;stroke:#ff9db0;stroke-width:3;stroke-linecap:round;opacity:.7}.darm{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.5;transition:opacity .5s}.d1{stroke:#b5304f;stroke-width:7.6}.d2{stroke:#ff9d9a;stroke-width:4;stroke-dasharray:5.2 2.6;stroke-linecap:butt}
+.hz{fill:url(#gHz);transform-origin:232px 250px;animation:puls 1.1s ease-in-out infinite}.glanz{fill:none;stroke:#ffc2cd;stroke-width:3;stroke-linecap:round}.aort{fill:none;stroke:#b5304f;stroke-width:4.5;stroke-linecap:round}.bgl{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:.75}
 .blas{fill:var(--gelb);transform-origin:214px 372px;transition:transform 1.4s,fill .6s}
 .ader,.ve{fill:none;stroke:var(--org);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .5s}.mu{fill:var(--org);opacity:0;transition:opacity .5s}
 .lunge{transform-origin:214px 214px;animation:atem 4.5s ease-in-out infinite}
-.lid{animation:blink 5.2s infinite}
+.zw .lid{transform:translateY(20px);transition-duration:.07s!important}.zw .liL{transform:scaleY(-.75);transition-duration:.07s}
 /* Gehirn */
 .hirn{opacity:0;transition:opacity .5s;transform-origin:214px 56px}.hbg{fill:#f7a1b5}.hli{fill:none;stroke:#c75f7c;stroke-width:3;stroke-linecap:round}.fun{fill:var(--gelb)}
 @keyframes puls{0%,50%,to{transform:scale(1)}12%{transform:scale(1.17)}26%{transform:scale(1.02)}36%{transform:scale(1.09)}}
 @keyframes stol{0%,8%,22%,30%,62%,70%,84%,to{transform:scale(1)}4%{transform:scale(1.2)}26%{transform:scale(1.2)}66%{transform:scale(1.32)}74%{transform:scale(1.16)}}
 @keyframes atem{0%,to{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes atlang{0%,60%,to{transform:scale(1)}30%{transform:scale(1.05)}}
-@keyframes blink{0%,94%,to{transform:none}96%,97.5%{transform:translateY(20px)}}
+
 /* Zustände am Körper */
-[data-fx~=hot]{--body:#ff5f43!important;--shade:#cf3420!important}[data-fx~=kuhl]{--body:#d3a6bd!important;--shade:#a97f9f!important}[data-fx~=blass]{--body:#f3bfa4!important;--shade:#d99a7c!important}
-[data-fx~=hfast] .hz{animation-duration:.45s}[data-fx~=hslow] .hz{animation-duration:2.6s}[data-fx~=hstol] .hz{animation:stol 2.8s ease-in-out infinite}[data-fx~=hpain] .hz{animation:puls .5s ease-in-out infinite;fill:var(--rot)}
+[data-fx~=hot]{--body:#fb624a!important;--shade:#cb3524!important}[data-fx~=kuhl]{--body:#d3a6bd!important;--shade:#a97f9f!important}[data-fx~=blass]{--body:#efd6c8!important;--shade:#cda793!important}
+[data-fx~=hfast] .hz{animation-duration:.45s}[data-fx~=hslow] .hz{animation-duration:2.6s}[data-fx~=hstol] .hz{animation:stol 2.8s ease-in-out infinite}[data-fx~=hpain] .hz{animation:puls .5s ease-in-out infinite;fill:#e0263f}
 [data-fx~=lung] .lunge,[data-fx~=lfast] .lunge,[data-fx~=lslow] .lunge{opacity:.95}[data-fx~=lfast] .lunge{animation-duration:.95s}[data-fx~=lslow] .lunge{animation:atlang 8s ease-in-out infinite}
 [data-fx~=ves] .ader,[data-fx~=ves] .ve{opacity:.95;stroke-dasharray:11 8;animation:fliess 1.1s linear infinite}@keyframes fliess{to{stroke-dashoffset:-38}}
 [data-fx~=pupg] .pup{transform:scale(2);animation:pupg 2.6s ease-in-out infinite}@keyframes pupg{50%{transform:scale(1.82)}}[data-fx~=pups] .pup{transform:scale(.4)}
-[data-fx~=lidhalf] .lid{animation:schwer 4s ease-in-out infinite}@keyframes schwer{0%,to{transform:translateY(9px)}50%{transform:translateY(14px)}}
-[data-fx~=lidzu] .lid{animation:none;transform:translateY(21px)}[data-fx~=squint] .lid{animation:none;transform:translateY(8.500px)}[data-fx~=squint] .lidU{transform:translateY(-7px)}
-[data-fx~=wide] .brow path{transform:translateY(-6px)}[data-fx~=wide] .lid{animation-duration:9s}[data-fx~=wut] .brL{transform:rotate(17deg) translateY(4px)}[data-fx~=wut] .brR{transform:rotate(-17deg) translateY(4px)}[data-fx~=sad] .brL{transform:rotate(-15deg)}[data-fx~=sad] .brR{transform:rotate(15deg)}
+[data-fx~=lidhalf] .lid{animation:schwer 4s ease-in-out infinite}@keyframes schwer{0%,to{transform:translateY(9px)}50%{transform:translateY(14px)}}[data-fx~=lidhalf] .liL,[data-fx~=squint] .liL{animation:none;opacity:0}
+[data-fx~=lidzu] .lid{animation:none;transform:translateY(21px)}[data-fx~=lidzu] .liL{animation:none;opacity:1;transform:scaleY(-.75)}[data-fx~=squint] .lid{animation:none;transform:translateY(8.500px)}[data-fx~=squint] .lidU{transform:translateY(-7px)}
+[data-fx~=wide] .brow path{transform:translateY(-6px)}[data-fx~=wut] .brL{transform:rotate(17deg) translateY(4px)}[data-fx~=wut] .brR{transform:rotate(-17deg) translateY(4px)}[data-fx~=sad] .brL{transform:rotate(-15deg)}[data-fx~=sad] .brR{transform:rotate(15deg)}
 [data-fx~=eyejit] .blick{animation:jit .15s linear infinite alternate}@keyframes jit{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 [data-fx~=eyedart] .blick{animation:dart 3.4s infinite}@keyframes dart{0%,20%{transform:translateX(-5px)}26%,46%{transform:translateX(5px)}52%,70%{transform:translate(-4px,-2px)}76%,to{transform:translate(5px,1px)}}
 [data-fx~=schiel] .eye:first-child .blick{animation:schL 3s ease-in-out infinite}[data-fx~=schiel] .eye:nth-child(2) .blick{animation:schR 3s ease-in-out infinite}@keyframes schL{0%,to{transform:none}45%,65%{transform:translateX(4.500px)}}@keyframes schR{0%,to{transform:none}45%,65%{transform:translate(-4.500px,1px)}}
 [data-fx~=rotauge] .rotL{opacity:1}[data-fx~=rotauge] .wss{fill:#ffdcd6}[data-fx~=gelbauge] .wss{fill:#ffe98a}
 [data-fx~=truebauge] .pup{fill:#8b7fa6}
 [data-fx~=teeth] .mZu,[data-fx~=open] .mZu,[data-fx~=schief] .mZu{opacity:0}[data-fx~=teeth] .mZa,[data-fx~=open] .mAuf,[data-fx~=schief] .mSchief{opacity:1}
-[data-fx~=trocken] .zunge{fill:#c99a94}[data-fx~=trocken] .lip{stroke:#b86a66}[data-fx~=blau] .lip{stroke:#3f63c9;stroke-width:6}[data-fx~=schwell] .lip{stroke-width:13;stroke:#e0457b}[data-fx~=sadm] .mZu{transform:rotate(180deg);transform-origin:214px 128px}
+[data-fx~=trocken] .zunge{fill:#c99a94}[data-fx~=trocken]{--lipp:#d9a79a!important}[data-fx~=blau]{--lipp:#5f83dd!important;--lin:#2b4596!important}[data-fx~=schwell]{--lipp:#e8557f!important}[data-fx~=schwell] .mZu{transform:scale(1.18,1.75);transform-origin:214px 130px}[data-fx~=sadm] .mZu,[data-fx~=blau] .mZu{opacity:0}[data-fx~=sadm]:not([data-fx~=teeth],[data-fx~=open],[data-fx~=schief]) .mTr,[data-fx~=blau]:not([data-fx~=teeth],[data-fx~=open],[data-fx~=schief]) .mTr{opacity:1}
 [data-fx~=jaw] .kinn,[data-fx~=sperre] .kinn,[data-fx~=mass] .kinn{opacity:1}[data-fx~=mass] .mass{opacity:.85;animation:mpuls 1.05s ease-in-out infinite}@keyframes mpuls{50%{opacity:.45}}
 [data-fx~=jaw] .jaw,[data-fx~=jaw] .jawT{animation:mahl 1.05s ease-in-out infinite}.mZa{transform-origin:214px 126.5px;transform:scale(.95,.66)}
 @keyframes mahl{0%,to{transform:translate(-5px,0)}25%{transform:translate(-4px,-2px)}50%{transform:translate(5px,0)}75%{transform:translate(4px,-2px)}}
@@ -56,8 +69,8 @@
 [data-fx~=darm] .darm{opacity:1;transform-origin:214px 342px;animation:quet 1.3s ease-in-out infinite}@keyframes quet{50%{transform:scale(.9,.82)}}
 [data-fx~=leber] .leber{opacity:1;animation:mpuls 1.2s ease-in-out infinite}[data-fx~=niere] .niere{opacity:1}
 [data-fx~=bvoll] .blas{transform:scale(1.75);animation:bebt2 .3s linear infinite alternate}@keyframes bebt2{from{transform:scale(1.7)}to{transform:scale(1.8)}}[data-fx~=bklein] .blas{transform:scale(.7)}[data-fx~=bblut] .blas{fill:var(--rot)}[data-fx~=bcola] .blas{fill:#4a2412}
-[data-fx~=hirn] .hirn{opacity:1}[data-fx~=hirn] .haar{opacity:.0}.fun circle{opacity:0}[data-fx~=hirn] .fun circle{animation:funk 1.5s ease-out infinite}.fun circle:nth-child(2){animation-delay:.25s!important}.fun circle:nth-child(3){animation-delay:.5s!important}.fun circle:nth-child(4){animation-delay:.75s!important}.fun circle:nth-child(5){animation-delay:1s!important}.fun circle:nth-child(6){animation-delay:1.25s!important}@keyframes funk{0%{opacity:0}30%{opacity:1}to{opacity:0}}
-[data-fx~=hdunkel] .hbg{fill:#a07a95}[data-fx~=film] #all{animation:riss 3.6s infinite}@keyframes riss{0%,38%,62%,to{opacity:1}42%,58%{opacity:.08}}
+[data-fx~=hirn] .hirn{opacity:1}[data-fx~=hirn] .haar,[data-fx~=hirn] .hsch{opacity:0}.fun circle{opacity:0}[data-fx~=hirn] .fun circle{animation:funk 1.5s ease-out infinite}.fun circle:nth-child(2){animation-delay:.25s!important}.fun circle:nth-child(3){animation-delay:.5s!important}.fun circle:nth-child(4){animation-delay:.75s!important}.fun circle:nth-child(5){animation-delay:1s!important}.fun circle:nth-child(6){animation-delay:1.25s!important}@keyframes funk{0%{opacity:0}30%{opacity:1}to{opacity:0}}
+[data-fx~=hdunkel] .hbg{fill:#a07a95}.hbs{fill:#c75f7c;opacity:.35}[data-fx~=film] #all{animation:riss 3.6s infinite}@keyframes riss{0%,38%,62%,to{opacity:1}42%,58%{opacity:.08}}
 /* Zusätze */
 .fx{opacity:0;pointer-events:none;transition:opacity .35s}.fx.on{opacity:1}
 #fig .arc,#fig .wel,#fig .zug,#fig .zug2,#fig .pf{fill:none;stroke:currentColor;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}#fxT .arc,#fxT .wel,#fxT .pf{stroke:#3a0a20!important}
@@ -111,7 +124,7 @@
 .lab:focus-visible text,.lab:hover text{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}.lab:focus-visible rect{stroke:var(--body);stroke-width:3}
 .lab.an circle{animation:pocht2 1.5s ease-in-out infinite}@keyframes pocht2{50%{stroke-width:8}}
 #labs{transition:opacity .3s}.nah #labs{opacity:0;pointer-events:none;visibility:hidden}
-.club path{fill:light-dark(#fff,#8d6fe0);opacity:.0;transition:opacity .6s}.heim .club path{opacity:.16}.li1{transform-origin:60px -60px;animation:schwenk 7s ease-in-out infinite alternate}.li2{transform-origin:360px -60px;animation:schwenk 9s ease-in-out infinite alternate-reverse}@keyframes schwenk{from{transform:rotate(-13deg)}to{transform:rotate(11deg)}}
+.club path{fill:url(#gLi1);opacity:0;transition:opacity .6s}.heim .club path{opacity:1}.l1{stop-color:light-dark(#fff,#a98bff);stop-opacity:.5}.l0{stop-color:light-dark(#fff,#a98bff);stop-opacity:0}.li1{transform-origin:60px -60px;animation:schwenk 7s ease-in-out infinite alternate}.li2{transform-origin:360px -60px;animation:schwenk 9s ease-in-out infinite alternate-reverse}@keyframes schwenk{from{transform:rotate(-13deg)}to{transform:rotate(11deg)}}
 .cpri{fill:none;stroke:var(--gelb);stroke-width:5;transform-origin:214px 246px}.on .cpri{animation:cpri .545s ease-out infinite}@keyframes cpri{0%{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}.arme{fill:none;stroke:#2f9c8f;stroke-width:26;stroke-linecap:round}.hae{fill:#f6c9a6;stroke:#22103d;stroke-width:2}.hli2{fill:none;stroke:#22103d;stroke-width:2;stroke-linecap:round}.cprh{transform-origin:200px 247px}.on .cprh{animation:cprh .545s ease-in-out infinite}@keyframes cprh{0%,to{transform:scale(1.08)}45%{transform:scale(.9)}}
 .stp{fill:#ff6fa5;stroke:#22103d;stroke-width:1.500}.stw{fill:#fff;stroke:#22103d;stroke-width:1.500}.stg{fill:none;stroke:light-dark(#22103d,#efe7ff);stroke-width:2.500;stroke-linejoin:round}.stb{fill:#2f9c8f;stroke:#22103d;stroke-width:1.500}.stf{fill:#ffd84d}.sth{fill:#e8d3b0;stroke:#22103d;stroke-width:1.500}
 [data-fx~=ruhe] .lunge{animation:ruheatem 10s ease-in-out infinite}@keyframes ruheatem{0%,to{transform:scale(.96)}40%{transform:scale(1.22)}}

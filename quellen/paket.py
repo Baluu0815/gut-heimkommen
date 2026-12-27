@@ -4,7 +4,7 @@
 #
 #   python3 quellen/paket.py
 #
-import os, re, sys, subprocess, pathlib
+import hashlib, re, sys, subprocess, pathlib
 
 B = pathlib.Path(__file__).resolve().parent      # quellen/
 W = B.parent                                     # Hauptordner
@@ -17,6 +17,9 @@ GR = re.search(r"const GR=\[(.*?)\];", (B / 'src' / 'daten.js').read_text(encodi
 N = sum(len(k.split()) for k in re.findall(r"\['[^']*','([^']*)'\]", GR.group(1))) if GR else 0
 if not 20 < N < 100:
     sys.exit('Die Drogenliste lässt sich nicht mehr zählen. Bitte nachschauen.')
+
+# Neues Bild, neue Adresse: sonst zeigen WhatsApp und Co. noch wochenlang das alte
+BILD = hashlib.sha256((W / 'vorschau.jpg').read_bytes()).hexdigest()[:8]
 
 KOPF = (
  '<link rel="manifest" href="manifest.webmanifest">\n'
@@ -32,7 +35,7 @@ KOPF = (
  f'{N} Substanzen, Mischkonsum, Tipps. Anonym, ohne Login.">\n'
  '<meta property="og:url" content="https://baluu0815.github.io/gut-heimkommen/">\n'
  # WhatsApp und Co. brauchen beim Bild die volle Adresse
- '<meta property="og:image" content="https://baluu0815.github.io/gut-heimkommen/vorschau.jpg">\n'
+ f'<meta property="og:image" content="https://baluu0815.github.io/gut-heimkommen/vorschau.jpg?v={BILD}">\n'
  '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
  '<meta name="twitter:card" content="summary_large_image">\n')
 ANKER = '<meta name="referrer" content="no-referrer">'
