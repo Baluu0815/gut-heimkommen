@@ -3,7 +3,7 @@ const BEI={f:'Bei Frauen oft anders',m:'Bei Männern oft anders'},anders=()=>', 
 const GV='https://www.gesundheit.gv.at/krankheiten/',CI='https://checkit.wien/substanz/alkohol/';
 // Hinweise bei den Beschwerden: [welche, wer (f Frau, m Mann, b Binder), Text, Quellen, eigener Anfang]
 const GN=[
-['Brustschmerz','f','Es brennt oder schneidet eher, statt zu drücken, oft auch in Ruhe. Dazu extreme Müdigkeit, Kurzatmigkeit, Schwindel, Schmerz im Oberbauch oder zwischen den Schulterblättern. So arg wie noch nie? 144.',[GV+'herz-kreislauf/herzinfarkt/herzinfarkt-symptome.html']],
+['Brustschmerz','f','Es brennt oder schneidet eher, statt zu drücken, oft auch in Ruhe. Dazu extreme Müdigkeit, Kurzatmigkeit, Schwindel, Schmerz im Oberbauch oder zwischen den Schulterblättern. Ernst nehmen und früh 144 rufen, auch wenn es nicht arg wehtut.',[GV+'herz-kreislauf/herzinfarkt/herzinfarkt-symptome.html']],
 ['Brustschmerz','m','Meist ist es ein Engegefühl, vor allem bei Anstrengung. Tanzen zählt dazu.',[GV+'herz-kreislauf/herzinfarkt/herzinfarkt-symptome.html']],
 ['Blutdruck zu hoch','m','MDMA treibt ihn stärker hoch.',[PB+'11314678/']],
 ['Zu viel Wasser','f','Auf einem Rave hatten 8 von 30 Frauen auf MDMA schon leicht verdünntes Blut, bei den Männern 1 von 33. An der Zahl der Pillen lag es nicht.',[PB+'23476039/']],

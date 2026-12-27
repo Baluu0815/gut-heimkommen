@@ -1,7 +1,7 @@
 // Macht die Seite ohne Empfang verfügbar. Gespeichert wird nur die Seite selbst, nie etwas, das jemand antippt.
 // Zuerst das Netz, damit Warnungen aktuell sind. Kommt drei Sekunden lang nichts, die gespeicherte Fassung.
-const C = 'heimkommen-2';
-const DATEIEN = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png'];
+const C = 'heimkommen-3';
+const DATEIEN = ['./', './index.html', './en.html', './manifest.webmanifest', './manifest-en.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(DATEIEN))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
