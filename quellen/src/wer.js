@@ -1,5 +1,5 @@
 // ---- Frau, Mann, Divers. Bei Frau und Mann zeigt das Zeichen, was bei ihnen oft anders ist. Divers ist die Figur ohne Anzeichen, dort steht alles
-const BEI={f:'Bei Frauen oft anders',m:'Bei Männern oft anders'},anders=()=>', '+BEI[kp].replace('B','b');
+const BEI={f:'Bei Frauen oft anders',m:'Bei Männern oft anders'},anders=()=>', '+BEI[kp][0].toLowerCase()+BEI[kp].slice(1);
 const GV='https://www.gesundheit.gv.at/krankheiten/',CI='https://checkit.wien/substanz/alkohol/';
 // Hinweise bei den Beschwerden: [welche, wer (f Frau, m Mann, b Binder), Text, Quellen, eigener Anfang]
 const GN=[

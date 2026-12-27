@@ -70,7 +70,7 @@ const uTick=()=>{const z=uZ(),j=uJ(),t=blick===null?j:blick,T=uT(z),f=uP(z,t),ku
  if(!$('umm'))return clearInterval(uhrZ);
  $('umm').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);$('ucr').setAttribute('width',x.toFixed(1));const wo=uh.t+t*6e4,ru=wt(wo)?36e5:3e5,wann=blick===null||kurz?wo:Math.round(wo/ru)*ru,l=$('uml');l.textContent=blick===null?'jetzt':kurz?Math.round(t)+' Min.':uz(wann,1);l.setAttribute('x',(Math.min(334,Math.max(24,x))-x).toFixed(1));
  const g=$('ugr');if(blick===null)g.value=Math.min(T,j);g.setAttribute('aria-valuetext',`${blick===null?'Jetzt':uhrz(wann)}: ${UT[f][1]}`);
- $t('ugh',blick===null?UT[f][0]:kurz?`Nach ${Math.round(t)} Minuten ${UT[f][1]}`:`${wt(wann)?`Am ${wt(wann)} um ${uz(wann)}`:geg(wann,1)} ${UT[f][1]}`);
+ $t('ugh',blick===null?UT[f][0]:kurz?`Nach ${Math.round(t)} Minute${Math.round(t)===1?'':'n'} ${UT[f][1]}`:`${wt(wann)?`Am ${wt(wann)} um ${uz(wann)}`:geg(wann,1)} ${UT[f][1]}`);
  $('ugi').hidden=blick!==null||j>=z[5];$('ugj').hidden=blick===null;for(const i of['ugb','ugc'])$(i).hidden=blick!==null;
  const n=uP(z,j);
  $t('uga',KU[uh.d]+': '+(n<5?(kurz?`meistens vorbei in ${m(4)} bis ${m(5)} Minuten.`:`meistens vorbei ${zwi(A(4),A(5))}.`):n===5?(kurz?`in höchstens ${m(5)} Minuten meistens vorbei.`:`spätestens ${geg(A(5))} meistens vorbei.`):n===6?'Der Rausch ist meistens vorbei, dein Körper braucht noch.':'Der Rausch und das Danach sind meistens durch.'));

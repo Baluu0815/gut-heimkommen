@@ -1,7 +1,6 @@
 // ---- Österreichkarte: wo testen, und was im Abwasser steckt
 // Grenzen: freie Geodaten (click_that_hood), stark vereinfacht
-const KN={v:'Vorarlberg',t:'Tirol',s:'Salzburg',k:'Kärnten',st:'Steiermark',oo:'Oberösterreich',no:'Niederösterreich',w:'Wien',b:'Burgenland'},
-KP={w:0,st:1,t:2,v:3,k:4,oo:5,no:5,s:5,b:5},
+const KP={w:0,st:1,t:2,v:3,k:4,oo:5,no:5,s:5,b:5},
 KS={wien:[897,158],graz:[774,380],ibk:[244,341],kla:[626,467],dor:[28,313],blu:[38,364],
 kuf:[346,280],wrn:[879,235],gun:[889,190],ried:[519,158]},
 KT=[['wien'],['graz'],['ibk'],['dor','blu'],['kla'],[]],

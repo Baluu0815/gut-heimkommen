@@ -76,4 +76,4 @@ if(h('lit','alk'))return[1,'Verlierst du viel Flüssigkeit, kann der Lithiumspie
 if(h('pot','alk'))return[1,'Beides weitet die Gefäße. Schwindel und Umkippen werden wahrscheinlicher.'];
 if(g('psy','dep'))return[1,'Verwirrung, Stürze und Erbrechen sind wahrscheinlicher, die Kontrolle über die Situation sinkt.'];
 if(a==='mao'||b==='mao')return[1,'MAO-Hemmer bremsen den Abbau von vielen Stoffen. Wirkung und Nebenwirkungen können viel stärker ausfallen als erwartet. Vorher mit Arzt oder Apotheke klären.'];
-return[0,'Dazu gibt es wenig gesicherte Daten. Wirkung und Risiko können sich gegenseitig verstärken. Frag vorher anonym bei checkit! nach: 01 4000 53650.']};
+return[0,'Dazu gibt es wenig gesicherte Daten. Wirkung und Risiko können sich gegenseitig verstärken. Frag vorher anonym bei checkit! nach: 01 4000 53655.']};

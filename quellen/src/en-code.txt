@@ -1,0 +1,157 @@
+Stellen im Quelltext, die von der Sprache abhängen: Satzbau, Uhrzeiten, Suche. Oben deutsch, wie es im Quelltext steht, darunter englisch.
+Jede deutsche Stelle muss genau einmal vorkommen, sonst bricht der Bau ab.
+
+### kopf.html
+<<<
+<html lang="de">
+===
+<html lang="en">
+>>>
+
+### rumpf.html
+<<<
+<a id="spr" href="https://baluu0815.github.io/gut-heimkommen/en.html" target="_blank" rel="noreferrer" hreflang="en" lang="en" data-spr aria-label="This page in English">EN</a>
+===
+<a id="spr" href="https://baluu0815.github.io/gut-heimkommen/" target="_blank" rel="noreferrer" hreflang="de" lang="de" data-spr aria-label="Diese Seite auf Deutsch">DE</a>
+>>>
+<<<
+<a href="https://baluu0815.github.io/gut-heimkommen/en.html" target="_blank" rel="noreferrer" hreflang="en" lang="en" data-spr>Read this page in English</a>
+===
+<a href="https://baluu0815.github.io/gut-heimkommen/" target="_blank" rel="noreferrer" hreflang="de" lang="de" data-spr>Gut heimkommen auf Deutsch</a>
+>>>
+<<<
+<a href="https://baluu0815.github.io/gut-heimkommen/en.html" target="_blank" rel="noreferrer" hreflang="en" lang="en" data-spr>This page in English</a>
+===
+This is the English version of “Gut heimkommen”. <a href="https://baluu0815.github.io/gut-heimkommen/" target="_blank" rel="noreferrer" hreflang="de" lang="de" data-spr>Diese Seite auf Deutsch</a>
+>>>
+<<<
+<li>Reste und Verpackung mitgeben</li></ul>
+===
+<li>Hand over leftovers and packaging</li></ul><p><b>No German?</b> Call anyway and speak simple English. These words help: “Rettung” (ambulance), “bewusstlos” (unconscious), “atmet nicht” (not breathing).</p>
+>>>
+
+### app.js
+<<<
+,'144 anrufen':'144'},ruf=x=>x.replace(/01 406 43 43|0800 222 555|0800 400 777|0800 112 112|144 anrufen/g,n=>`<a href="tel:${TEL[n]}">${n}</a>`);
+===
+},ruf=x=>x.replace(/01 406 43 43|0800 222 555|0800 400 777|0800 112 112|[Cc]all 144/g,n=>`<a href="tel:${TEL[n]||144}">${n}</a>`);
+>>>
+<<<
+const host=u=>{const h=new URL(u).hostname.replace('www.','');return/website-files/.test(h)?'combi compass von saferparty.ch':/ncbi|mdpi/.test(h)?'Fachartikel auf Englisch':/msdmanuals/.test(h)?'MSD Manual':/i-med/.test(h)?'Med Uni Innsbruck':/euda/.test(h)?'EU-Drogenagentur':h},link=(u,i,l)=>{const n=l?l.slice(0,i).filter(v=>host(v)===host(u)).length:0;return`<a href="${u}" target="_blank" rel="noreferrer">${host(u)}${n?' ('+(n+1)+')':''}</a>`};
+===
+// Was es nur auf Deutsch gibt, ist gekennzeichnet
+const DE=/drugcom|aidshilfe|gesundheit\.gv|sozialministerium|wien\.gv|ris\.bka|rechteasy|aekstmk|derstandard|gelbe-liste|verbraucherzentrale|apotheken-umschau|utopia|infodrog|factsheet-poppers|i-med|klagenfurt|koje|drogenarbeitz6|triptalks/,ger=u=>DE.test(u)?' (German)':'';
+const host=u=>{const h=new URL(u).hostname.replace('www.','');return/website-files/.test(h)?'combi compass by saferparty.ch':/ncbi|mdpi/.test(h)?'research article':/msdmanuals/.test(h)?'MSD Manual':/i-med/.test(h)?'Medical University of Innsbruck':/euda/.test(h)?'EU Drugs Agency':h},link=(u,i,l)=>{const n=l?l.slice(0,i).filter(v=>host(v)===host(u)).length:0;return`<a href="${u}" target="_blank" rel="noreferrer">${host(u)}${n?' '+(n+1):''}${ger(u)}</a>`};
+>>>
+<<<
+title="${x} % ${LT[i]}"
+===
+title="${x}% ${LT[i]}"
+>>>
+<<<
+<b>${x} %</b>
+===
+<b>${x}%</b>
+>>>
+
+### uhr.js
+<<<
+const RO={Nase:'über die Nase',Schlucken:'geschluckt',Rauchen:'geraucht',Essen:'gegessen',Einatmen:'eingeatmet'};
+===
+const RO={Nose:'snorted',Swallowing:'swallowed',Smoking:'smoked',Eating:'eaten',Inhaling:'inhaled'};
+>>>
+<<<
+const uz=(ms,voll)=>{const d=new Date(ms),m=d.getMinutes();return d.getHours()+(m||voll?':'+String(m).padStart(2,'0'):'')};
+const wt=(ms,k)=>ms-Date.now()>18*36e5||Date.now()-ms>18*36e5?new Date(ms).toLocaleDateString('de-AT',{weekday:k?'short':'long'}).replace('.',''):'';
+const uhrz=ms=>wt(ms)?wt(ms)+', '+uz(ms)+' Uhr':uz(ms)==='0'?'Mitternacht':uz(ms)+' Uhr',zwi=(a,b)=>`zwischen ${/^\d+(:\d+)? Uhr$/.test(uhrz(a))&&/^\d+(:\d+)? Uhr$/.test(uhrz(b))?uz(a):uhrz(a)} und ${uhrz(b)}`;
+const geg=(ms,g)=>{const x=wt(ms)?`am ${wt(ms)} gegen ${uz(ms)} Uhr`:'gegen '+uhrz(ms);return g?x[0].toUpperCase()+x.slice(1):x};
+===
+const uz=ms=>new Date(ms).toTimeString().slice(0,5);
+const wt=(ms,k)=>ms-Date.now()>18*36e5||Date.now()-ms>18*36e5?new Date(ms).toLocaleDateString('en-GB',{weekday:k?'short':'long'}):'';
+const uhrz=ms=>wt(ms)?wt(ms)+', '+uz(ms):uz(ms)==='00:00'?'midnight':uz(ms),zwi=(a,b)=>`between ${uhrz(a)} and ${uhrz(b)}`;
+const geg=(ms,g)=>{const x='around '+(wt(ms)?`${uz(ms)} on ${wt(ms)}`:uhrz(ms));return g?x[0].toUpperCase()+x.slice(1):x};
+>>>
+<<<
+y="186">genommen</text>
+===
+y="186">taken</text>
+>>>
+<<<
+blick===null?'jetzt':kurz?Math.round(t)+' Min.':uz(wann,1)
+===
+blick===null?'now':kurz?Math.round(t)+' min':uz(wann)
+>>>
+<<<
+kurz?`Nach ${Math.round(t)} Minute${Math.round(t)===1?'':'n'} ${UT[f][1]}`:`${wt(wann)?`Am ${wt(wann)} um ${uz(wann)}`:geg(wann,1)} ${UT[f][1]}`
+===
+(kurz?`After ${Math.round(t)} minute${Math.round(t)===1?'':'s'}`:wt(wann)?`On ${wt(wann)} at ${uz(wann)}`:geg(wann,1))+', '+UT[f][1]
+>>>
+
+### karte.js
+<<<
+${AQ.map(u=>`<a href="${u}" target="_blank" rel="noreferrer">${host(u)}</a>`).join(' · ')}
+===
+${AQ.map(u=>`<a href="${u}" target="_blank" rel="noreferrer">${host(u)}${ger(u)}</a>`).join(' · ')}
+>>>
+<<<
+${ort===PL.length-1?'Alle Stellen in Österreich':'Zeiten und Ablauf'}</a>
+===
+${ort===PL.length-1?'All places in Austria':'Times and how it works'}${ger(o.u)}</a>
+>>>
+
+### app2.js
+<<<
+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+===
+' '+uz(d)}
+>>>
+<<<
+x.replace('144 anrufen','<a href="tel:144">144 anrufen</a>')
+===
+x.replace(/[Cc]all 144/,'<a href="tel:144">$&</a>')
+>>>
+<<<
+n:kurz(mi)+' mischen',a:'u',mi
+===
+n:kurz(mi)+': mixing',a:'u',mi
+>>>
+<<<
+const reN=/bewusstlos|ohnmaecht|ohnmacht|atmet|atemnot|keine luft|krampfanfall|brustschmerz|blaue lippen|ansprechbar|umgekippt|umgefallen|kollabiert|ueberdos|wacht nicht|nicht wach|nicht auf|stirbt|notfall|erste hilfe|seitenlage|wiederbeleb|reanim|beatmen|herzmassage|rettung|notruf|notarzt|atmen schwer|schwer (zu )?atmen|(kaum|schwer) luft/,reS=/suizid|selbstmord|umbringen|sterben will|will sterben|nicht mehr leben|mich toeten|selbst verletz|selbstverletz|ritzen/,reP=/logo|tesla|red ?bull|punisher|pille|tablette/,reW=/(wirkt|kickt|knallt) (noch )?(nicht|nix)|(spuer|merk)e? (noch )?(nichts|nix)|kommt (noch )?(nichts|nix)/;
+===
+const reN=/unconscious|passed out|blacked out|faint(ed|ing)|collaps|(not|isn t|stopped|stops|barely|hardly|can ?t|cannot|cant) breath|(trouble|difficulty|hard|struggling|struggles) (to )?breath|short(ness)? of breath|no air|gasping|gurgling|seizure|convuls|chest pain|pain in (my |the |his |her |their )?chest|blue lips|lips (are )?(going |turning )?blue|unresponsive|(not|isn t|doesn t|won t) respond|overdos|\bod\b|won t wake|(can ?t|cannot) wake|(not|isn t|doesn t) wak|not awake|hard to wake|\bdying\b|emergency|first aid|recovery position|\bcpr\b|resuscitat|chest compress|ambulance|paramedic|\bchoking\b/,reS=/suicid|(kill|hurt|harm|cut)(ing|ting)? (myself|himself|herself|themself|themselves)|end my life|end it all|(want|wanna) (to )?die|(not|don t) want to (live|be here)|self ?harm/,reP=/logo|tesla|red ?bull|punisher|\bpills?\b|tablet/,reW=/(not|isn t|doesn t|didn t|won t|nothing) (work|kick|hit|happen)|(not|don t|can t|cant|dont) feel (anything|it|shit)\b|feel(ing)? nothing|no effect/;
+>>>
+<<<
+const reF=/\bauto\b|autofahren|\bfahren\b|fuehrerschein|drogentest|speicheltest|harntest|urintest|nachweis|planquadrat|kontrolle/,reM=/\bwie ?viel\b|\bdos(is|en|ier)|\bmenge\b|\bmilligramm|\bmg\b|\bgramm\b/,reL=/\bwie lang|\bwann (hoert|ist|geht|laesst|endet|wird)|\b(hoert|geht) (es|das) (wieder |mal |bald )*(auf|vorbei|weg)\b|\bvorbei\b|\bdauert\b/;
+===
+const reF=/\bcar\b|\bdriv(e|ing)\b|licen[cs]e|\bdrug tests?\b|(saliva|urine|blood|swab) tests?\b|detect|show up|police (check|stop)|traffic stop/,reM=/\bhow (much|many)\b|\bdos(e|es|ing|age)\b|\bamounts?\b|\bmilligrams?\b|\bmg\b|\bgrams?\b/,reL=/\bhow long\b|\bwhen (does|do|will|is|s|are)\b|\b(is|be|it s) over\b|\bwear(s|ing)? off\b|\blasts?\b|\bduration\b|\bgo(es)? away\b/;
+>>>
+<<<
+const dauer=i=>{const x=(DA[i]||'').replace('Std.','Stunden').replace('Min.','Minuten');return x?`${KU[i]} wirkt ${/^bis /.test(x)?x.replace('bis','bis zu'):/^ab /.test(x)?x.slice(3)+' und länger':/^M/.test(x)?'nur '+x:'ungefähr '+x}. `:'Wie lange das anhält, lässt sich schwer sagen. '};
+===
+const dauer=i=>{const x=(DA[i]||'').replace(/ h$/,' hours').replace(/ min$/,' minutes');return x?`${KU[i]} lasts ${/^up to /.test(x)?x:/^from /.test(x)?x.slice(5)+' or longer':/^M/.test(x)?'only a few minutes':'about '+x}. `:'It’s hard to say how long that lasts. '};
+>>>
+<<<
+/fliegenpilz|amanita|muscimol/
+===
+/fly agaric|fliegenpilz|amanita|muscimol/
+>>>
+<<<
+!/wasser|trink/.test(q)
+===
+!/water|drink/.test(q)
+>>>
+<<<
+/nachweis|test/.test(q)
+===
+/detect|test|show up/.test(q)
+>>>
+<<<
+/wasser|\btrinken\b/.test(q)&&!/bier|wein|alk|schnaps|wodka/.test(q)
+===
+/water|\bdrink\b/.test(q)&&!/beer|wine|alc|spirits|schnaps|vodka|shots?\b/.test(q)
+>>>
+<<<
+!/antibaby|danach|verhuet|vergess/.test(q)
+===
+!/birth control|contracep|morning after|\bthe pill\b|erection|forgot|forget/.test(q)
+>>>

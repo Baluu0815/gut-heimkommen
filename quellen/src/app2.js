@@ -119,5 +119,10 @@ try{if(navigator.share&&(!navigator.canShare||navigator.canShare(d))){await navi
 tm.textContent=await kop()?'Kopiert. Jetzt nur noch in WhatsApp oder sonst wo einfügen.':'Automatisch kopieren geht hier nicht. Halt den Text gedrückt und kopier ihn selbst.'};
 addEventListener('hashchange',()=>{tm.textContent='';tt.hidden=true});
 
+// ---- Andere Sprache: im selben Bereich geht es weiter. Welche Droge oder Beschwerde offen war, geht nicht mit
+// Ist das Handy auf die andere Sprache gestellt, steht der Hinweis ausgeschrieben da. Umgeschaltet wird nie von selbst
+$('sprh').hidden=/^de/i.test(navigator.language)===(document.documentElement.lang==='de');
+Q('[data-spr]').forEach(a=>a.addEventListener('click',()=>{const h=(WEG[hier.slice(8)]||{}).nf?'notfall':Object.hasOwn(VW,hier)?hier:'koerper';a.hash=h==='koerper'?'':h}));
+
 // ---- Los
 view();messen();
