@@ -1,7 +1,8 @@
 // Verdeckt die Uhr auf der Bühne eine Beschriftung oder einen Knopf? In allen Größen, ganzer Körper und nah dran
+const {F}=require('./sprache');
 const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();let f=0;const zeig=process.argv[2]==='rects';
 await Promise.all([[320,568],[360,640],[360,740],[390,844],[412,915],[430,932],[667,375],[844,390],[932,430],[768,1024],[1024,768],[1280,800]].map(async([w,h])=>{
- const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});await p.goto('file://'+process.cwd()+'/app/neu.html');await p.waitForTimeout(500);
+ const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});await p.goto('file://'+process.cwd()+'/'+F);await p.waitForTimeout(500);
  for(const nah of [0,1]){if(nah){await p.evaluate(()=>document.querySelector('.lab[data-z=kiefer]').dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(500)}
   const r=await p.evaluate(()=>{const S=document.getElementById('buehne').getBoundingClientRect(),R=e=>{const q=e.getBoundingClientRect();return q.width&&q.height&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'?[q.left-S.left,q.top-S.top,q.right-S.left,q.bottom-S.top].map(Math.round):null};
    const o={};for(const g of document.querySelectorAll('#buehne .lab')){const t=g.querySelector('text');if(t&&+getComputedStyle(g).opacity>.1&&getComputedStyle(g).display!=='none'){const q=R(t);if(q)o['„'+g.textContent.trim()+'“']=q}}

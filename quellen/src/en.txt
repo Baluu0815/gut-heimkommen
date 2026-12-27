@@ -416,7 +416,7 @@ MDMA, Ecstasy
 → MDMA, ecstasy
 
 § xtc extasy teile emma molly pille tablette mandy
-→ xtc ecstasy eckies pill pills tablet molly mandy emma beans teile
+→ xtc ecstasy eckies pingers pinger pill pills tablet molly mandy emma beans teile
 
 Vollständig im illegalen Labor hergestellt und zu bunten Pillen gepresst oder als Kristall verkauft. Gehalt schwankt stark. Manchmal ist etwas anderes drin, etwa PMMA oder Cathinone.
 → Made entirely in illegal labs and pressed into colourful pills or sold as crystals. Strength varies a lot. Sometimes there is something else in it, such as PMMA or cathinones.
@@ -647,7 +647,7 @@ Abhängigkeit mit starkem Entzug. Vieles ist unerforscht.
 → Addiction with strong withdrawal. Much of it is unresearched.
 
 § gras weed hasch thc joint kiffen edibles kekse bong bubatz ofen tuete
-→ weed grass gras hash thc joint spliff edibles brownie cookies bong dope pot skunk marijuana stoned
+→ weed grass gras hash thc joint spliff edibles gummies gummy brownie cookies bong dope pot skunk marijuana stoned
 
 Getrocknete Blüten oder Harz der Hanfpflanze. Heutige Sorten haben oft viel THC. Manche Ware ist mit synthetischen Cannabinoiden besprüht, die viel stärker wirken: 2025 waren es in Wien 41 von 100 verdächtigen Proben.
 → Dried flowers or resin of the hemp plant. Today’s strains often contain a lot of THC. Some of what is sold has been sprayed with synthetic cannabinoids, which are much stronger: in Vienna in 2025 that was the case for 41 out of 100 suspicious samples.
@@ -2573,7 +2573,7 @@ Null Hunger
 → Zero hunger
 
 § kein hunger appetit abnehmen gewicht appetitlos duenn abgenommen
-→ no hunger appetite not hungry eating weight losing thin
+→ no hunger appetite not hungry eating weight loss losing thin
 
 Aufputschendes schaltet den Hunger ab, auch auf LSD ist er oft weg. Dein Körper verbrennt trotzdem weiter, zuerst Fett, dann Muskeln.
 → Stimulants switch off hunger, and on LSD it is often gone too. Your body keeps burning anyway, first fat, then muscle.
@@ -3566,7 +3566,7 @@ Nicht sofort wieder wach: 144.
 → Not awake again right away: 144.
 
 § filmriss blackout erinnerung vergessen gedaechtnis weg
-→ blackout memory forgotten forgot cant remember gap
+→ blackout memory loss forgotten forgot cant remember gap
 
 Alkohol, Benzos und GHB drücken im Hirn auf Stopp bei der Aufnahme. Du redest und gehst noch, aber nichts wird gespeichert. Darum kommt es auch nicht wieder.
 → Alcohol, benzos and GHB press stop on your brain’s recorder. You still talk and walk, but nothing gets saved. That’s why it doesn’t come back either.
@@ -6592,7 +6592,7 @@ potenzmittel viagra cialis sildenafil tadalafil
 → erection pills viagra cialis sildenafil tadalafil
 
 koffein energydrink energy red bull monster kaffee guarana booster
-→ caffeine energy drink energydrink red bull monster coffee guarana booster preworkout
+→ caffeine energy drink energydrink bull redbull monster coffee guarana booster preworkout
 
 adhs ritalin elvanse medikinet concerta methylphenidat lisdexamfetamin amphetaminsaft adhd konzentrationsmittel
 → adhd ritalin elvanse vyvanse adderall medikinet concerta methylphenidate lisdexamfetamine amphetamine medication focus pills
@@ -6613,10 +6613,10 @@ Wer hilft? Alle Nummern
 → Who helps? All numbers
 
 § beratung telefon nummer reden hilfe anzeige polizei fuehrerschein recht aufhoeren einsam
-→ counselling counseling phone number talk talking help charges police driving licence license law legal lawyer quit stop lonely
+→ counselling counseling helpline hotline phone number numbers talk talking help charges police driving licence license law legal lawyer quit stop lonely
 
 § tipps vorbereitung vorher nachher pause essen trinken heimweg teilen geteilt roehrl nadel spritze hepatitis
-→ tips prepare preparation before after break food eat drink home share shared straw needle syringe hepatitis hiv
+→ tips prepare preparation before after break food eat drink home share shared straw needle syringe hepatitis hiv inject injecting injection slamming
 
 Angst vor Ärger mit der Rettung?
 → Afraid of trouble with the ambulance?
@@ -6663,8 +6663,8 @@ Antibabypille nach Speiben oder Durchfall
 § antibabypille pille verhuetung verhueten hormone erbrochen gespieben
 → pill birth control contraceptive contraception hormones vomited vomiting threw thrown up
 
-ich bin hab habe hat mir mich mein meine meinen der die das den dem ein eine einen und oder ist sind nicht kann kein keine so sehr was von mit auf in im am an zu tut weh schmerzen genommen grad gerade voll immer noch wieder es man wenn beim bei nach
-→ i am im my mine me the a an and or is are was be been being isn aren not no so very what of with on in at to too it its this that these have has had having got get getting do does did don doesn didn can cannot could my your you he she they we his her their hurts hurt pain ache aches aching took taken taking just now still again always when if for after from by feel feels feeling like my ve re ll someone really bit
+ich bin hab habe hat mir mich mein meine meinen der die das den dem ein eine einen und oder ist sind nicht kann kein keine so sehr was von mit auf in im am an zu tut weh schmerzen genommen grad gerade voll immer noch wieder es man wenn beim bei nach mehr nimmer
+→ i am im my mine me the a an and or is are was be been being isn aren not no so very what of with on in at to too it its this that these have has had having got get getting do does did don doesn didn can cannot could my your you he she they we his her their hurts hurt pain ache aches aching took taken taking just now still again always when if for after from by feel feels feeling like my ve re ll someone really bit up out more any anymore won need
 
 wie lang lange wann viel wieviel wirkt wirken wirkung dauert dauer vorbei hoert endet geht laesst bald mal darf auto autofahren fahren kontrolle test drogentest speicheltest harntest urintest nachweis nachweisen nachweisbar dosis dosen dosieren dosierung menge mg gramm milligramm
 → how long when much many last lasts lasting take takes work works working effect duration over end ends go goes away gone wear wears off soon will may drive driving car control check test drug tests urine saliva detect detected detectable detection dose doses dosing dosage amount amounts mg gram grams milligram milligrams licence license
@@ -6770,6 +6770,12 @@ Sa
 
 Schau mal: Gut heimkommen.⏎Eine Seite über Drogen beim Feiern: was sie machen und was hilft.⏎⏎🧍 Körper: Figur antippen und sehen, was grad los ist⏎💊 Drogen: {0} Substanzen von MDMA bis Alkohol⏎🍸 Mischen: was beim Mischkonsum gefährlich wird⏎🍋 Supplements: was wirklich was bringt und was nicht⏎💡 Tipps: für vorher, währenddessen und danach⏎🚑 Notfall: Erste Hilfe Schritt für Schritt⏎⏎Anonym und sicher: kein Login, keine Werbung.⏎Was du antippst, bleibt bei dir.⏎https://baluu0815.github.io/gut-heimkommen/⏎⏎Ist noch ein Entwurf. Wenn was fehlt oder nicht stimmt:⏎gutheimkommen@proton.me
 → Have a look: Get home safe.⏎A page about drugs at parties: what they do and what helps.⏎⏎🧍 Body: tap the figure and see what’s going on⏎💊 Drugs: {0} substances from MDMA to alcohol⏎🍸 Mixing: what gets dangerous when you mix⏎🍋 Supplements: what really helps and what doesn’t⏎💡 Tips: for before, during and after⏎🚑 Emergency: first aid step by step⏎⏎Anonymous and safe: no login, no ads.⏎What you tap stays with you.⏎https://baluu0815.github.io/gut-heimkommen/en.html⏎⏎Still a draft. If something is missing or wrong:⏎gutheimkommen@proton.me
+
+Du bist nicht schuld. Ist es grad erst passiert: ins Spital, auch ohne Erinnerung. Frauenhelpline und Männerinfo sind rund um die Uhr da, der Opfer-Notruf für alle werktags 8 bis 20 Uhr. Bei akuter Gefahr Polizei 133.
+→ It’s not your fault. If it only just happened: go to a hospital, even if you don’t remember it. The women’s and men’s helplines are there around the clock, the victims’ helpline for everyone on weekdays from 8:00 to 20:00. In immediate danger call the police: 133.
+
+<1>Frauenhelpline 0800 222 555</1><2>Männerinfo 0800 400 777</2><3>Opfer-Notruf 0800 112 112</3>
+→ <1>Women’s helpline 0800 222 555</1><2>Men’s helpline 0800 400 777</2><3>Victims’ helpline 0800 112 112</3>
 
 Kopiert. Jetzt nur noch in WhatsApp oder sonst wo einfügen.
 → Copied. Now just paste it into WhatsApp or anywhere else.
@@ -6978,7 +6984,7 @@ lung ruhe
 rot
 [data-ns]
 [open]
-calvin klein|ck
+calvin klein|ck|ck1
 chip
 AbortError
 (prefers-reduced-motion:reduce)

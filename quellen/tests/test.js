@@ -1,5 +1,6 @@
 // Vollständiger Browser-Test der App
-const {chromium}=require('playwright');const U='file://'+process.cwd()+'/app/neu.html';
+const {F}=require('./sprache');
+const {chromium}=require('playwright');const U='file://'+process.cwd()+'/'+F;
 let f=0;const seen=new Set();const gr={};const bad=(...a)=>{const k=a.join(' ');if(seen.has(k))return;seen.add(k);f++;const m=k.replace(/^\S+ /,'').replace(/^[^:]*: /,''),g=gr[m]=gr[m]||{n:0,wo:k,s:new Set()};g.n++;g.s.add(k.split(' ')[0])};
 const lauf=async(b,w,h,sch,rm)=>{const p=await b.newPage({viewport:{width:w,height:h},colorScheme:sch,reducedMotion:rm?'reduce':'no-preference',hasTouch:w<800});const tag=`${w}${sch[0]}${rm?'R':''}`;
  p.on('pageerror',e=>bad(tag,'SEITENFEHLER',e.message));p.on('console',m=>m.type()==='error'&&bad(tag,'KONSOLE',m.text()));

@@ -1,5 +1,6 @@
 // Trifft ein Finger wirklich die gemeinte Beschriftung? Größe der Tippfläche und Überlappung
-const {chromium}=require('playwright');const U='file://'+process.cwd()+'/app/neu.html';
+const {F}=require('./sprache');
+const {chromium}=require('playwright');const U='file://'+process.cwd()+'/'+F;
 (async()=>{const b=await chromium.launch();await Promise.all([[360,640],[390,844],[430,932],[390,700],[360,740],[667,375],[844,390],[932,430],[768,1024],[1200,800]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:true});await p.goto(U);await p.waitForTimeout(250);
  const r=await p.evaluate(()=>{const o=[];let mh=1e9,mw=1e9;for(const g of document.querySelectorAll('.lab')){if(getComputedStyle(g).display==='none')continue;const t=g.querySelector('text').getBoundingClientRect();g.scrollIntoView({block:'center'});const q=g.querySelector('text').getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2;const an=(x,y)=>document.elementFromPoint(x,y)?.closest('.lab')?.dataset.z;if(an(cx,cy)!==g.dataset.z)o.push(g.dataset.z+' Mitte trifft '+an(cx,cy));
   let up=0,dn=0,li=0,re=0;while(up<40&&an(cx,cy-up-1)===g.dataset.z)up++;while(dn<40&&an(cx,cy+dn+1)===g.dataset.z)dn++;while(li<80&&an(cx-li-1,cy)===g.dataset.z)li++;while(re<80&&an(cx+re+1,cy)===g.dataset.z)re++;mh=Math.min(mh,up+dn+1);mw=Math.min(mw,li+re+1);if(up+dn+1<39)o.push(`${g.dataset.z} nur ${up+dn+1} hoch`)}
